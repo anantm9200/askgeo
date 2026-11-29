@@ -1,0 +1,11 @@
+{
+  "name": "Ask Geo Financial Services",
+  "short_name": "Ask Geo",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#fafafa",
+  "theme_color": "#09090b",
+  "icons": [
+    { "src": "https://static.wixstatic.com/media/548938_67609f3528de4cf68047e202c2ee9d47~mv2.png", "sizes": "192x192", "type": "image/png" }
+  ]
+}

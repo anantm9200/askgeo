@@ -1,11 +1,18 @@
 import React, { useState, useEffect, useRef } from 'react';
+import MoreCalculator from './calculators/MoreCalculators.jsx';
+import { Routes, Route, Link, useLocation, useNavigate, useParams } from 'react-router-dom';
+import {
+  PAGE_PATHS, pageKeyFromPath, getRouteMeta, applyHead, CALCULATORS, calculatorById,
+  calculatorBySlug, calculatorPath, ARTICLES, articleBySlug,
+} from './seo/site.js';
 import { 
   Menu, X, TrendingUp, ShieldCheck, Briefcase, 
   Map, ChevronRight, Bot, Sparkles, PieChart, 
   ArrowRight, ArrowLeft, Phone, Mail, MapPin, Activity, Check,
   Target, Zap, Users, Calculator, BookOpen, Star, 
   ArrowUpRight, BarChart3, Quote, ChevronDown, ChevronsDown, RefreshCw,
-  Download, Lock, Send
+  Download, Lock, Send, Landmark, PiggyBank, Wallet, Percent, TrendingDown,
+  Hourglass, Umbrella, Banknote, Coins, HelpCircle, Home as HomeIcon
 } from 'lucide-react';
 
 // --- BACKEND API CONFIGURATION ---
@@ -193,56 +200,10 @@ const getBeautifulEmailTemplate = (title, leadData = {}, metrics = []) => {
 
 // --- SEO & GEO & AIO HOOK ---
 // Dynamically updates Meta Tags and JSON-LD Structured Data for AI Overviews and Google
-const useSEO = (title, description, path = '') => {
-  useEffect(() => {
-    document.title = `${title} | Ask Geo Financial Services`;
-    
-    let metaDesc = document.querySelector('meta[name="description"]');
-    if (!metaDesc) {
-      metaDesc = document.createElement('meta');
-      metaDesc.name = 'description';
-      document.head.appendChild(metaDesc);
-    }
-    metaDesc.content = description;
-
-    // Remove existing structured data to avoid duplication
-    const existingSchema = document.querySelector('#schema-ld');
-    if (existingSchema) {
-      existingSchema.remove();
-    }
-
-    // Inject rich Structured Data for Search Engines & AI Overviews
-    const schema = {
-      "@context": "https://schema.org",
-      "@type": "FinancialService",
-      "name": "Ask Geo Financial Services",
-      "url": `https://askgeo.in/${path}`,
-      "logo": "https://static.wixstatic.com/media/548938_d02490efa777416caf274ba6f2482d6e~mv2.png",
-      "description": description,
-      "address": {
-        "@type": "PostalAddress",
-        "streetAddress": "Jai Ganesh Vision, B Wing, BR-2, Office No. 319",
-        "addressLocality": "Akurdi, Pune",
-        "postalCode": "411035",
-        "addressCountry": "IN"
-      },
-      "telephone": "+919960624271",
-      "priceRange": "$$",
-      "areaServed": "India",
-      "founder": {
-        "@type": "Person",
-        "name": "Geo Thomas"
-      }
-    };
-
-    const script = document.createElement('script');
-    script.id = 'schema-ld';
-    script.type = 'application/ld+json';
-    script.text = JSON.stringify(schema);
-    document.head.appendChild(script);
-
-  }, [title, description, path]);
-};
+// Head tags (title, description, canonical, Open Graph, JSON-LD) are now managed
+// centrally per URL in src/seo/site.js — both at build time (prerender) and on
+// client-side navigation. Kept as a no-op so existing page calls stay valid.
+const useSEO = () => {};
 
 // --- Custom Animation Wrapper Component ---
 const FadeIn = ({ children, delay = 0, direction = 'up', className = "" }) => {
@@ -688,23 +649,8 @@ const loadHtml2Pdf = async () => {
 
 const loadJsPdf = async () => {
   if (window.jspdf?.jsPDF) return;
-
-  await new Promise((resolve, reject) => {
-    const existing = document.querySelector('script[data-jspdf="true"]');
-    if (existing) {
-      existing.addEventListener('load', resolve, { once: true });
-      existing.addEventListener('error', () => reject(new Error('jsPDF failed to load')), { once: true });
-      return;
-    }
-
-    const script = document.createElement('script');
-    script.src = 'https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js';
-    script.async = true;
-    script.dataset.jspdf = 'true';
-    script.onload = resolve;
-    script.onerror = () => reject(new Error('jsPDF failed to load'));
-    document.head.appendChild(script);
-  });
+  const mod = await import('jspdf');
+  window.jspdf = { jsPDF: mod.jsPDF || mod.default };
 };
 
 const safePdfText = (value) => String(value ?? '')
@@ -1816,7 +1762,7 @@ const FinancialAuditPage = ({ setCurrentPage, openContactModal }) => {
 
   return (
     <div className="pt-32 pb-24 animate-in fade-in duration-700 text-left bg-zinc-50 min-h-screen">
-      <section className="px-6 sm:px-10 lg:px-16 xl:px-24 w-full max-w-[1800px] mx-auto py-16 lg:py-20">
+      <section className="px-page w-full max-w-[1800px] mx-auto py-16 lg:py-20">
         <FadeIn direction="down" className="max-w-4xl mb-12">
           <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-emerald-50 border border-emerald-100 text-emerald-700 text-[10px] font-bold tracking-widest uppercase mb-6">
             <ShieldCheck className="w-4 h-4" /> Ask Geo Goal Audit
@@ -3551,7 +3497,7 @@ const HomePage = ({ setCurrentPage, openContactModal }) => {
   return (
     <>
       {/* --- Dynamic Hero Section --- */}
-      <section id="home" className="relative min-h-[100svh] lg:min-h-[100dvh] pt-28 sm:pt-32 lg:pt-28 pb-28 sm:pb-32 lg:pb-28 px-6 sm:px-10 lg:px-16 xl:px-24 w-full mx-auto flex items-center overflow-hidden bg-zinc-50 bg-[radial-gradient(#e5e7eb_1px,transparent_1px)] [background-size:24px_24px]">
+      <section id="home" className="relative min-h-[100svh] lg:min-h-[100dvh] pt-28 sm:pt-32 lg:pt-28 pb-28 sm:pb-32 lg:pb-28 px-page w-full mx-auto flex items-center overflow-hidden bg-zinc-50 bg-[radial-gradient(#e5e7eb_1px,transparent_1px)] [background-size:24px_24px]">
         {/* Soft Animated Background Orbs */}
         <div className="absolute top-0 right-0 w-[600px] h-[600px] bg-emerald-200/30 rounded-full blur-[120px] -z-10 animate-blob"></div>
         <div className="absolute bottom-0 left-0 w-[500px] h-[500px] bg-teal-200/30 rounded-full blur-[100px] -z-10 animate-blob animation-delay-2000"></div>
@@ -3675,7 +3621,7 @@ const HomePage = ({ setCurrentPage, openContactModal }) => {
 
       {/* --- Clean Divider Stats --- */}
       <section className="bg-white py-16 lg:py-24 border-b border-zinc-200/50">
-        <div className="w-full max-w-[1800px] mx-auto px-6 sm:px-10 lg:px-16 xl:px-24 grid sm:grid-cols-2 lg:grid-cols-3 gap-10 sm:gap-12 divide-y sm:divide-y-0 sm:divide-x divide-zinc-200">
+        <div className="w-full max-w-[1800px] mx-auto px-page grid sm:grid-cols-2 lg:grid-cols-3 gap-10 sm:gap-12 divide-y sm:divide-y-0 sm:divide-x divide-zinc-200">
           <FadeIn delay={100} direction="up" className="py-4 sm:pr-8 text-left">
             <h4 className="text-5xl sm:text-6xl lg:text-7xl font-light tracking-tighter text-transparent bg-clip-text bg-gradient-to-br from-zinc-900 to-zinc-500 mb-2">
               <AnimatedNumber end={26} suffix="L+" />
@@ -3709,7 +3655,7 @@ const HomePage = ({ setCurrentPage, openContactModal }) => {
       </section>
 
       {/* --- Core Philosophy --- */}
-      <section className="bg-emerald-50/20 py-24 sm:py-32 lg:py-40 px-6 sm:px-10 lg:px-16 xl:px-24 w-full">
+      <section className="bg-emerald-50/20 py-24 sm:py-32 lg:py-40 px-page w-full">
         <div className="max-w-[1800px] mx-auto">
           <FadeIn className="mb-16 max-w-3xl text-left">
             <h2 className="text-3xl sm:text-4xl lg:text-5xl font-light tracking-tighter mb-6 text-zinc-900">Our Core Philosophy</h2>
@@ -3736,7 +3682,7 @@ const HomePage = ({ setCurrentPage, openContactModal }) => {
       </section>
 
       {/* --- Philosophy Section --- */}
-      <section id="about" className="py-24 sm:py-32 lg:py-40 bg-white px-6 sm:px-10 lg:px-16 xl:px-24 text-left border-y border-zinc-200">
+      <section id="about" className="py-24 sm:py-32 lg:py-40 bg-white px-page text-left border-y border-zinc-200">
         <div className="w-full max-w-[1800px] mx-auto grid lg:grid-cols-2 gap-16 lg:gap-24 items-center">
           <div>
             <FadeIn direction="left">
@@ -3791,7 +3737,7 @@ const HomePage = ({ setCurrentPage, openContactModal }) => {
       </section>
 
       {/* --- Services Section --- */}
-      <section id="services" className="bg-emerald-50/30 py-24 sm:py-32 lg:py-40 px-6 sm:px-10 lg:px-16 xl:px-24 w-full text-left">
+      <section id="services" className="bg-emerald-50/30 py-24 sm:py-32 lg:py-40 px-page w-full text-left">
         <div className="max-w-[1800px] mx-auto">
           <FadeIn direction="up" className="mb-16 max-w-3xl">
               <h2 className="text-4xl sm:text-5xl lg:text-6xl font-light tracking-tighter mb-6 text-zinc-900">Our Expertise</h2>
@@ -3821,7 +3767,7 @@ const HomePage = ({ setCurrentPage, openContactModal }) => {
       </section>
 
       {/* --- Interactive Tools Teaser --- */}
-      <section className="py-24 sm:py-32 lg:py-40 bg-zinc-50 text-zinc-900 px-6 sm:px-10 lg:px-16 xl:px-24 relative overflow-hidden text-left border-y border-zinc-200/50 bg-[url('data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iMjAiIGhlaWdodD0iMjAiIHhtbG5zPSJodHRwOi8vd3d3LnczLm9yZy8yMDAwL3N2ZyI+PGNpcmNsZSBjeD0iMSIgY3k9IjEiIHI9IjEiIGZpbGw9InJnYmEoMCwgMCwgMCwgMC4wNSkiLz48L3N2Zz4=')]">
+      <section className="py-24 sm:py-32 lg:py-40 bg-zinc-50 text-zinc-900 px-page relative overflow-hidden text-left border-y border-zinc-200/50 bg-[url('data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iMjAiIGhlaWdodD0iMjAiIHhtbG5zPSJodHRwOi8vd3d3LnczLm9yZy8yMDAwL3N2ZyI+PGNpcmNsZSBjeD0iMSIgY3k9IjEiIHI9IjEiIGZpbGw9InJnYmEoMCwgMCwgMCwgMC4wNSkiLz48L3N2Zz4=')]">
         <div className="w-full max-w-[1800px] mx-auto flex flex-col lg:flex-row items-center gap-16 lg:gap-24 relative z-10">
           <div className="w-full lg:w-1/2">
             <FadeIn direction="left" className="max-w-xl">
@@ -3879,7 +3825,7 @@ const HomePage = ({ setCurrentPage, openContactModal }) => {
       </section>
 
       {/* --- Testimonials --- */}
-      <section className="py-24 sm:py-32 lg:py-40 bg-white px-6 sm:px-10 lg:px-16 xl:px-24 text-left border-b border-zinc-200/50">
+      <section className="py-24 sm:py-32 lg:py-40 bg-white px-page text-left border-b border-zinc-200/50">
         <div className="w-full max-w-[1800px] mx-auto">
           <FadeIn direction="up" className="mb-16 max-w-3xl">
               <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-emerald-50 border border-emerald-100 text-emerald-700 text-[10px] sm:text-xs font-bold tracking-widest mb-6 shadow-sm">
@@ -3916,7 +3862,7 @@ const HomePage = ({ setCurrentPage, openContactModal }) => {
       </section>
 
       {/* --- Pre-Footer CTA --- */}
-      <section className="bg-[#18181b] py-24 sm:py-32 lg:py-40 px-6 sm:px-10 lg:px-16 xl:px-24 relative overflow-hidden text-left">
+      <section className="bg-[#18181b] py-24 sm:py-32 lg:py-40 px-shell relative overflow-hidden text-left">
         <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[800px] h-[800px] bg-emerald-900/30 rounded-full blur-[150px] -z-10 pointer-events-none"></div>
         <div className="w-full max-w-[1800px] mx-auto relative z-10 flex flex-col items-center text-center">
           <FadeIn direction="up" className="flex flex-col items-center max-w-4xl">
@@ -3948,7 +3894,7 @@ const AboutPage = ({ setCurrentPage, openContactModal }) => {
 
   return (
     <div className="pt-32 pb-10 animate-in fade-in duration-700 text-left bg-zinc-50">
-      <section className="px-6 sm:px-10 lg:px-16 xl:px-24 w-full max-w-[1800px] mx-auto py-16 lg:py-24">
+      <section className="px-page w-full max-w-[1800px] mx-auto py-16 lg:py-24">
         <FadeIn direction="down">
           <h1 className="text-4xl sm:text-5xl md:text-6xl lg:text-7xl font-light tracking-tighter text-zinc-950 mb-6 leading-[1.05]">
             Driven by data. <br />
@@ -3960,7 +3906,7 @@ const AboutPage = ({ setCurrentPage, openContactModal }) => {
         </FadeIn>
       </section>
 
-      <section className="bg-emerald-50/40 px-6 sm:px-10 lg:px-16 xl:px-24 w-full mx-auto py-20 lg:py-24 border-y border-emerald-100/50">
+      <section className="bg-emerald-50/40 px-page w-full mx-auto py-20 lg:py-24 border-y border-emerald-100/50">
         <div className="max-w-[1800px] mx-auto grid lg:grid-cols-2 gap-12 lg:gap-20 items-center">
           <FadeIn direction="left">
             <div className="aspect-square sm:aspect-[4/3] lg:aspect-square bg-white rounded-[2.5rem] p-8 sm:p-12 flex flex-col justify-end relative overflow-hidden group border border-zinc-100 shadow-2xl shadow-emerald-200/50 transition-shadow duration-700">
@@ -3991,7 +3937,7 @@ const AboutPage = ({ setCurrentPage, openContactModal }) => {
         </div>
       </section>
 
-      <section className="bg-zinc-50/50 py-24 px-6 sm:px-10 lg:px-16 xl:px-24">
+      <section className="bg-zinc-50/50 py-24 px-page">
         <div className="w-full max-w-[1800px] mx-auto">
           <FadeIn className="mb-12">
             <h2 className="text-3xl sm:text-4xl lg:text-5xl font-light tracking-tighter mb-4 text-zinc-900">The Ask Geo Pillars</h2>
@@ -4016,7 +3962,7 @@ const AboutPage = ({ setCurrentPage, openContactModal }) => {
         </div>
       </section>
 
-      <section className="bg-green-50/30 px-6 sm:px-10 lg:px-16 xl:px-24 py-24 border-t border-green-100/50">
+      <section className="bg-green-50/30 px-page py-24 border-t border-green-100/50">
          <div className="w-full max-w-[1800px] mx-auto flex flex-col lg:flex-row gap-12 lg:gap-20 items-center">
             <FadeIn direction="left" className="lg:w-1/3 w-full">
               <h2 className="text-3xl sm:text-4xl lg:text-5xl font-light tracking-tighter mb-8 text-zinc-900">Leadership</h2>
@@ -4055,7 +4001,7 @@ const ServicesPage = ({ setCurrentPage, openContactModal }) => {
 
   return (
     <div className="pt-32 pb-0 animate-in fade-in duration-700 text-left bg-zinc-50">
-      <section className="px-6 sm:px-10 lg:px-16 xl:px-24 w-full max-w-[1800px] mx-auto py-16 lg:py-24">
+      <section className="px-page w-full max-w-[1800px] mx-auto py-16 lg:py-24">
         <FadeIn direction="down">
           <h1 className="text-4xl sm:text-5xl md:text-6xl lg:text-7xl font-light tracking-tighter text-zinc-950 mb-6 leading-[1.05]">
             Comprehensive <br />
@@ -4067,7 +4013,7 @@ const ServicesPage = ({ setCurrentPage, openContactModal }) => {
         </FadeIn>
       </section>
 
-      <section className="bg-emerald-50/40 px-6 sm:px-10 lg:px-16 xl:px-24 w-full mx-auto py-20 lg:py-28 border-y border-emerald-100/50">
+      <section className="bg-emerald-50/40 px-page w-full mx-auto py-20 lg:py-28 border-y border-emerald-100/50">
         <div className="max-w-[1800px] mx-auto grid lg:grid-cols-2 gap-12 lg:gap-20 items-center">
           <FadeIn direction="right" className="order-2 lg:order-1">
             <div className="w-16 h-16 bg-white border border-emerald-100 rounded-2xl flex items-center justify-center mb-8 shadow-sm">
@@ -4096,7 +4042,7 @@ const ServicesPage = ({ setCurrentPage, openContactModal }) => {
         </div>
       </section>
 
-      <section className="bg-green-50/40 px-6 sm:px-10 lg:px-16 xl:px-24 w-full mx-auto py-20 lg:py-28">
+      <section className="bg-green-50/40 px-page w-full mx-auto py-20 lg:py-28">
         <div className="max-w-[1800px] mx-auto grid lg:grid-cols-2 gap-12 lg:gap-20 items-center">
           <FadeIn direction="right">
             <div className="aspect-[4/3] bg-white rounded-[2.5rem] border border-green-100 relative overflow-hidden shadow-2xl shadow-green-100/50 group">
@@ -4125,7 +4071,7 @@ const ServicesPage = ({ setCurrentPage, openContactModal }) => {
         </div>
       </section>
 
-      <section className="bg-zinc-50/50 py-24 px-6 sm:px-10 lg:px-16 xl:px-24 border-t border-zinc-200/50">
+      <section className="bg-zinc-50/50 py-24 px-page border-t border-zinc-200/50">
         <div className="w-full max-w-[1800px] mx-auto">
           <FadeIn direction="up" className="mb-16 max-w-3xl">
             <h2 className="text-3xl sm:text-4xl lg:text-5xl font-light tracking-tighter mb-6 text-zinc-900">Our Onboarding Protocol</h2>
@@ -4153,20 +4099,19 @@ const ServicesPage = ({ setCurrentPage, openContactModal }) => {
 };
 
 // --- BLOG POST DETAIL PAGE ---
-const BlogPostPage = ({ post, onBack }) => {
-  useSEO(post.title, post.content.substring(0, 150) + "...", `insights/${post.title.replace(/\s+/g, '-').toLowerCase()}`);
+const BlogPostPage = ({ post }) => {
 
   return (
     <article className="pt-32 pb-24 animate-in slide-in-from-right duration-500 text-left bg-white min-h-screen">
-      <div className="max-w-[800px] mx-auto px-6 sm:px-10 lg:px-16">
-        <button onClick={onBack} className="flex items-center gap-2 text-zinc-500 hover:text-emerald-600 font-medium text-sm mb-10 transition-colors">
+      <div className="max-w-[800px] mx-auto px-page">
+        <Link to="/insights" className="inline-flex items-center gap-2 text-zinc-500 hover:text-emerald-600 font-medium text-sm mb-10 transition-colors">
           <ArrowLeft className="w-4 h-4" /> Back to Insights
-        </button>
+        </Link>
 
         <div className="mb-8">
           <div className="flex items-center gap-4 mb-6">
             <span className="text-[10px] font-bold text-emerald-600 uppercase tracking-widest bg-emerald-50 px-3 py-1 rounded-full">{post.category}</span>
-            <span className="text-sm text-zinc-500 font-medium">{post.date || new Date(post.publishedAt).toLocaleDateString()}</span>
+            <time dateTime={post.isoDate} className="text-sm text-zinc-500 font-medium">{post.date}</time>
           </div>
           <h1 className="text-3xl sm:text-4xl lg:text-5xl font-light text-zinc-900 tracking-tight leading-tight mb-8">
             {post.title}
@@ -4188,55 +4133,18 @@ const BlogPostPage = ({ post, onBack }) => {
 const InsightsPage = () => {
   useSEO("Market Insights", "Stay ahead of the curve with our latest market analyses and economic updates.", "insights");
 
-  const mockArticles = [
-    { 
-      title: "The Impact of Global Rates on Indian Equities", 
-      date: "April 2026", 
-      category: "Macroeconomics",
-      content: "The Reserve Bank of India has maintained a distinct posture relative to global central banks. As global rates remain an important variable, Indian markets continue to digest the implications for foreign institutional flows.\n\nHistorically, a tightening global liquidity environment can create short-term volatility in emerging markets. However, India's domestic consumption story, corporate earnings base, and structural growth potential remain important long-term anchors.\n\nInvestors should look beyond immediate rate commentary and focus on asset allocation, risk management, and time horizon."
-    },
-    { 
-      title: "Debt Market Opportunities in a Shifting Cycle", 
-      date: "March 2026", 
-      category: "Debt Strategy",
-      content: "Debt markets can play a critical role in portfolio stability, especially when investors need predictable cash flow and lower volatility.\n\nTarget maturity, short-duration, and high-quality fixed-income buckets can help investors align investment choices with time horizons. The objective is not only return, but also liquidity, tax efficiency, and capital protection.\n\nA staggered approach can help reduce timing risk and create a more balanced long-term portfolio."
-    },
-    { 
-      title: "Decoding Budget Implications for Investors", 
-      date: "February 2026", 
-      category: "Taxation",
-      content: "Budget announcements can influence taxation, savings behaviour, capital gains, and sector-level expectations.\n\nFor investors, the right response is not emotional portfolio churn but a careful review of post-tax returns, investment holding periods, and goal timelines.\n\nA good portfolio should be built for changing tax and market environments while still staying aligned with the investor's life goals."
-    },
-    { 
-      title: "Why Flexi-Cap Strategies Matter", 
-      date: "January 2026", 
-      category: "Mutual Funds",
-      content: "Flexi-cap strategies allow allocation across large-cap, mid-cap, and small-cap opportunities depending on market valuation and manager view.\n\nThis flexibility can help investors participate in growth while avoiding overdependence on one market-cap segment. However, fund selection and suitability still matter.\n\nInvestors should review risk profile, investment horizon, and overall portfolio overlap before choosing any market-linked product."
-    },
-    { 
-      title: "Understanding Systematic Transfer Plans", 
-      date: "December 2025", 
-      category: "Wealth Basics",
-      content: "A Systematic Transfer Plan can help investors deploy a large lump sum gradually instead of investing the full amount at once.\n\nThe approach can reduce timing anxiety and create a disciplined transfer mechanism from a relatively stable bucket into a growth-oriented bucket.\n\nIt is especially useful when the investor has a clear deployment horizon and does not want to make a single market-timing decision."
-    },
-    { 
-      title: "The Rise of Passive Investing in India", 
-      date: "November 2025", 
-      category: "ETFs",
-      content: "Passive investing through index funds and ETFs has become increasingly relevant as investors look for low-cost, transparent, rules-based exposure.\n\nA passive allocation can work well as the core of a long-term portfolio, while active strategies may still have a role in less efficient parts of the market.\n\nThe final mix should depend on investor goals, risk appetite, time horizon, and cost sensitivity."
-    }
-  ];
+  const { slug } = useParams();
+  const posts = ARTICLES;
 
-  const [selectedPost, setSelectedPost] = useState(null);
-  const [posts] = useState(mockArticles);
-
-  if (selectedPost) {
-    return <BlogPostPage post={selectedPost} onBack={() => setSelectedPost(null)} />;
+  if (slug) {
+    const selectedPost = articleBySlug(slug);
+    if (!selectedPost) return <NotFoundPage />;
+    return <BlogPostPage post={selectedPost} />;
   }
 
   return (
     <div className="pt-32 pb-24 animate-in fade-in duration-700 text-left bg-zinc-50 min-h-screen">
-      <section className="px-6 sm:px-10 lg:px-16 xl:px-24 w-full max-w-[1800px] mx-auto py-16">
+      <section className="px-page w-full max-w-[1800px] mx-auto py-16">
         <FadeIn direction="down">
           <h1 className="text-4xl sm:text-5xl md:text-6xl font-light tracking-tighter text-zinc-950 mb-6">
             Market <span className="font-medium text-emerald-600">Insights</span>
@@ -4249,19 +4157,19 @@ const InsightsPage = () => {
         <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
           {posts.map((article, idx) => (
             <FadeIn key={idx} delay={idx * 100} direction="up">
-              <div 
-                onClick={() => setSelectedPost(article)}
+              <Link 
+                to={`/insights/${article.slug}`}
                 className="bg-white p-8 rounded-[2rem] border border-zinc-200 shadow-lg shadow-zinc-200/30 hover:border-emerald-300 transition-colors duration-300 group cursor-pointer flex flex-col h-full"
               >
                 <div className="flex justify-between items-center mb-6">
                   <span className="text-[10px] font-bold text-emerald-600 uppercase tracking-widest bg-emerald-50 px-3 py-1 rounded-full">{article.category}</span>
                   <span className="text-xs text-zinc-400 font-medium">{article.date}</span>
                 </div>
-                <h3 className="text-xl font-medium text-zinc-900 mb-4 leading-snug group-hover:text-emerald-700 transition-colors">{article.title}</h3>
+                <h2 className="text-xl font-medium text-zinc-900 mb-4 leading-snug group-hover:text-emerald-700 transition-colors">{article.title}</h2>
                 <div className="mt-auto pt-6 flex items-center text-sm font-medium text-zinc-500 group-hover:text-emerald-600 transition-colors">
                   Read Analysis <ArrowUpRight className="w-4 h-4 ml-1 group-hover:translate-x-1 group-hover:-translate-y-1 transition-transform" />
                 </div>
-              </div>
+              </Link>
             </FadeIn>
           ))}
         </div>
@@ -4298,7 +4206,7 @@ const ContactPage = () => {
 
   return (
     <div className="pt-32 pb-24 animate-in fade-in duration-700 text-left bg-zinc-50 min-h-screen">
-      <section className="px-6 sm:px-10 lg:px-16 xl:px-24 w-full max-w-[1800px] mx-auto py-16">
+      <section className="px-page w-full max-w-[1800px] mx-auto py-16">
         <div className="grid lg:grid-cols-2 gap-16 lg:gap-24">
           <FadeIn direction="right">
             <h1 className="text-4xl sm:text-5xl md:text-6xl font-light tracking-tighter text-zinc-950 mb-6 leading-tight">
@@ -4393,49 +4301,75 @@ const ContactPage = () => {
 };
 
 // --- CALCULATORS PAGE COMPONENT ---
-const CalculatorsPage = ({ setCurrentPage, openContactModal }) => {
-  useSEO("Financial Tools & Calculators", "Use our advanced SIP, Lumpsum, and Retirement calculators to plan your financial future.", "tools");
-  
-  const [activeTab, setActiveTab] = useState('audit');
 
-  const tabs = [
-    { id: 'audit', name: 'Goal Audit', icon: ShieldCheck },
-    { id: 'sip', name: 'SIP Pro', icon: TrendingUp },
-    { id: 'stepup', name: 'Step-Up SIP', icon: Zap },
-    { id: 'stp', name: 'STP to SIP', icon: RefreshCw },
-    { id: 'lumpsum', name: 'Lumpsum', icon: Briefcase },
-    { id: 'emivssip', name: 'EMI vs SIP', icon: PieChart },
-    { id: 'emimatch', name: 'EMI Match SIP', icon: Activity },
-    { id: 'prepayment', name: 'EMI Prepayment', icon: ChevronsDown },
-    { id: 'smartemi', name: 'Zero-Cost EMI', icon: Sparkles },
-    { id: 'earlyclosure', name: 'Early Debt Freedom', icon: ShieldCheck },
-    { id: 'fire', name: 'F.I.R.E Target', icon: Map },
-    { id: 'goal', name: 'Goal Planner', icon: Target },
-  ];
+const CALC_ICONS = {
+  audit: ShieldCheck, sip: TrendingUp, stepup: Zap, stp: RefreshCw, lumpsum: Briefcase,
+  emivssip: PieChart, emimatch: Activity, prepayment: ChevronsDown, smartemi: Sparkles,
+  earlyclosure: ShieldCheck, fire: Map, goal: Target,
+  emi: HomeIcon, swp: Wallet, fd: Landmark, rd: PiggyBank, ppf: Banknote,
+  nps: Umbrella, cagr: Percent, inflation: TrendingDown, retirement: Hourglass,
+};
+const NEW_CALC_IDS = new Set(['emi', 'swp', 'fd', 'rd', 'ppf', 'nps', 'cagr', 'inflation', 'retirement']);
+
+const CalculatorsPage = ({ setCurrentPage, openContactModal }) => {
+  const { calcSlug } = useParams();
+  const calc = calcSlug ? calculatorBySlug(calcSlug) : calculatorById('audit');
+  const tabsRef = useRef(null);
+
+  // Keep the active tab visible inside the horizontal tab strip.
+  useEffect(() => {
+    const strip = tabsRef.current;
+    const active = strip && strip.querySelector('[aria-current="page"]');
+    if (strip && active) {
+      strip.scrollTo({ left: active.offsetLeft - strip.clientWidth / 2 + active.clientWidth / 2, behavior: 'smooth' });
+    }
+  }, [calcSlug]);
+
+  if (!calc) return <NotFoundPage />;
+  const activeTab = calc.id;
+  const isHub = !calcSlug;
+
+  const tabs = CALCULATORS.map((c) => ({ id: c.id, name: c.name, icon: CALC_ICONS[c.id] || Calculator, to: calculatorPath(c) }));
 
   return (
     <div className="pt-32 pb-0 animate-in fade-in duration-700 text-left bg-zinc-50">
-      <section className="px-6 sm:px-10 lg:px-16 xl:px-24 w-full max-w-[1800px] mx-auto py-16 lg:py-20">
+      <section className="px-page w-full max-w-[1800px] mx-auto py-16 lg:py-20">
         <FadeIn direction="down" className="max-w-4xl">
+          {!isHub && (
+            <nav aria-label="Breadcrumb" className="mb-6 text-xs font-medium tracking-widest uppercase text-zinc-400">
+              <ol className="flex flex-wrap items-center gap-2">
+                <li><Link to="/" className="hover:text-emerald-600 transition-colors">Home</Link></li>
+                <li aria-hidden="true"><ChevronRight className="w-3 h-3" /></li>
+                <li><Link to="/calculators" className="hover:text-emerald-600 transition-colors">Calculators</Link></li>
+                <li aria-hidden="true"><ChevronRight className="w-3 h-3" /></li>
+                <li className="text-emerald-600" aria-current="page">{calc.name}</li>
+              </ol>
+            </nav>
+          )}
           <h1 className="text-4xl sm:text-5xl md:text-6xl lg:text-7xl font-light tracking-tighter text-zinc-950 mb-6 leading-[1.05]">
-            The Math of <br />
-            <span className="font-medium text-emerald-600">Wealth Creation.</span>
+            {calc.h1a} <br />
+            <span className="font-medium text-emerald-600">{calc.h1b}</span>
           </h1>
           <p className="text-base sm:text-lg lg:text-xl text-zinc-500 font-light leading-relaxed mb-8">
-            A suite of advanced, precision tools designed to help you visualize compounding, plan for retirement, and map out your definitive path to financial freedom.
+            {isHub
+              ? 'A suite of advanced, precision tools designed to help you visualize compounding, plan for retirement, and map out your definitive path to financial freedom.'
+              : calc.description}
           </p>
         </FadeIn>
       </section>
 
-      <section className="bg-white px-6 sm:px-10 lg:px-16 xl:px-24 w-full mx-auto py-12 lg:py-16 border-y border-zinc-200/50">
+      <section className="bg-white px-page w-full mx-auto py-12 lg:py-16 border-y border-zinc-200/50">
         <div className="max-w-[1800px] mx-auto">
           <div className="bg-white border border-zinc-200/60 rounded-[2.5rem] p-6 sm:p-10 lg:p-12 overflow-hidden shadow-2xl shadow-zinc-200/50">
             <FadeIn delay={100} direction="up" className="mb-12">
-              <div className="flex overflow-x-auto hide-scrollbar gap-3 pb-4 snap-x border-b border-zinc-100">
+              <nav aria-label="Calculators" ref={tabsRef} className="flex overflow-x-auto hide-scrollbar gap-3 pb-4 snap-x border-b border-zinc-100">
                 {tabs.map((tab) => (
-                  <button
+                  <Link
                     key={tab.id}
-                    onClick={() => setActiveTab(tab.id)}
+                    to={tab.to}
+                    state={{ keepScroll: true }}
+                    preventScrollReset
+                    aria-current={activeTab === tab.id ? 'page' : undefined}
                     className={`snap-start whitespace-nowrap flex items-center gap-2 px-6 py-3 rounded-xl text-sm font-medium transition-all duration-300 border ${
                       activeTab === tab.id 
                         ? 'bg-[#18181b] text-white border-[#18181b] shadow-lg' 
@@ -4444,9 +4378,9 @@ const CalculatorsPage = ({ setCurrentPage, openContactModal }) => {
                   >
                     <tab.icon className={`w-4 h-4 shrink-0 ${activeTab === tab.id ? 'animate-pulse' : ''}`} strokeWidth={activeTab === tab.id ? 2 : 1.5} />
                     {tab.name}
-                  </button>
+                  </Link>
                 ))}
-              </div>
+              </nav>
             </FadeIn>
 
             <div className="min-h-[550px]">
@@ -4462,12 +4396,16 @@ const CalculatorsPage = ({ setCurrentPage, openContactModal }) => {
               {activeTab === 'earlyclosure' && <EarlyClosureWidget />}
               {activeTab === 'fire' && <FireCalculatorWidget />}
               {activeTab === 'goal' && <GoalCalculatorWidget />}
+              {NEW_CALC_IDS.has(activeTab) && <MoreCalculator key={activeTab} id={activeTab} />}
             </div>
           </div>
         </div>
       </section>
 
-      <section className="bg-emerald-50/40 px-6 sm:px-10 lg:px-16 xl:px-24 w-full mx-auto py-20 lg:py-28 flex flex-col items-start text-left">
+      {isHub ? <CalculatorDirectory /> : <CalculatorGuide calc={calc} />}
+
+      {/* --- Pre-Footer CTA --- */}
+      <section className="bg-emerald-50/40 px-shell w-full mx-auto py-20 lg:py-28 flex flex-col items-start text-left">
         <FadeIn direction="up" className="flex flex-col items-start max-w-2xl">
           <div className="w-16 h-16 bg-white rounded-2xl flex items-center justify-center mb-6 shadow-sm border border-emerald-100">
             <Calculator className="w-8 h-8 text-emerald-600" />
@@ -4482,6 +4420,127 @@ const CalculatorsPage = ({ setCurrentPage, openContactModal }) => {
     </div>
   );
 };
+
+// Crawlable, answer-ready explainer under each calculator (SEO / GEO / AIO).
+const CalculatorGuide = ({ calc }) => {
+  const related = CALCULATORS.filter((c) => c.slug && c.id !== calc.id && c.category === calc.category).slice(0, 4);
+  const more = related.length >= 3 ? related : CALCULATORS.filter((c) => c.slug && c.id !== calc.id).slice(0, 4);
+  return (
+    <section className="bg-zinc-50 px-page w-full py-20 lg:py-28">
+      <div className="max-w-[1800px] mx-auto grid lg:grid-cols-12 gap-12 lg:gap-16">
+        <div className="lg:col-span-7 space-y-12">
+          <FadeIn direction="up">
+            <h2 className="text-3xl sm:text-4xl font-light tracking-tighter text-zinc-900 mb-6">How the <span className="font-medium text-emerald-600">{calc.title.split(' – ')[0]}</span> works</h2>
+            <p className="text-zinc-600 font-light text-base sm:text-lg leading-relaxed mb-6">{calc.description}</p>
+            {calc.formula && (
+              <div className="bg-white border border-emerald-100 rounded-2xl p-6 shadow-xl shadow-emerald-100/40">
+                <p className="text-[10px] font-bold tracking-widest uppercase text-emerald-600 mb-2">Formula</p>
+                <p className="text-zinc-800 font-light leading-relaxed">{calc.formula}</p>
+              </div>
+            )}
+          </FadeIn>
+          {calc.howTo && (
+            <FadeIn direction="up">
+              <h3 className="text-2xl font-light tracking-tight text-zinc-900 mb-5">How to use it</h3>
+              <ol className="space-y-3">
+                {calc.howTo.map((step, i) => (
+                  <li key={i} className="flex gap-4 items-start text-zinc-600 font-light">
+                    <span className="shrink-0 w-7 h-7 rounded-full bg-emerald-600 text-white text-xs font-semibold flex items-center justify-center">{i + 1}</span>
+                    <span className="pt-0.5">{step}</span>
+                  </li>
+                ))}
+              </ol>
+            </FadeIn>
+          )}
+          {calc.faqs && (
+            <FadeIn direction="up">
+              <h3 className="text-2xl font-light tracking-tight text-zinc-900 mb-5">Frequently asked questions</h3>
+              <div className="space-y-3">
+                {calc.faqs.map((f, i) => (
+                  <details key={i} className="group bg-white border border-zinc-200 rounded-2xl p-5 open:border-emerald-200 open:shadow-lg open:shadow-emerald-100/40 transition-all">
+                    <summary className="flex justify-between items-center gap-4 cursor-pointer list-none font-medium text-zinc-900">
+                      {f.q}
+                      <ChevronDown className="w-4 h-4 shrink-0 text-zinc-400 transition-transform group-open:rotate-180" />
+                    </summary>
+                    <p className="mt-3 text-zinc-600 font-light leading-relaxed">{f.a}</p>
+                  </details>
+                ))}
+              </div>
+            </FadeIn>
+          )}
+          <p className="text-xs text-zinc-400 font-light leading-relaxed">Results are illustrative projections based on the assumptions you enter. They are not investment, tax or legal advice and returns are not guaranteed.</p>
+        </div>
+        <aside className="lg:col-span-5">
+          <FadeIn direction="up" className="lg:sticky lg:top-32">
+            <h3 className="text-xs font-bold tracking-widest uppercase text-zinc-500 mb-5">Related calculators</h3>
+            <div className="space-y-3">
+              {more.map((c) => {
+                const Icon = CALC_ICONS[c.id] || Calculator;
+                return (
+                  <Link key={c.id} to={calculatorPath(c)} className="group flex items-center gap-4 bg-white border border-zinc-200 rounded-2xl p-5 hover:border-emerald-300 transition-colors">
+                    <span className="w-10 h-10 rounded-xl bg-emerald-50 flex items-center justify-center shrink-0"><Icon className="w-5 h-5 text-emerald-600" /></span>
+                    <span className="flex-1">
+                      <span className="block font-medium text-zinc-900 group-hover:text-emerald-700 transition-colors">{c.title.split(' – ')[0]}</span>
+                      <span className="block text-xs text-zinc-500 font-light mt-0.5">{c.title.split(' – ')[1]}</span>
+                    </span>
+                    <ArrowUpRight className="w-4 h-4 text-zinc-400 group-hover:text-emerald-600 transition-colors" />
+                  </Link>
+                );
+              })}
+            </div>
+          </FadeIn>
+        </aside>
+      </div>
+    </section>
+  );
+};
+
+// Full calculator index on /calculators (internal links for crawlers and users).
+const CalculatorDirectory = () => (
+  <section className="bg-zinc-50 px-page w-full py-20 lg:py-28">
+    <div className="max-w-[1800px] mx-auto">
+      <FadeIn direction="up" className="max-w-3xl mb-12">
+        <h2 className="text-3xl sm:text-4xl lg:text-5xl font-light tracking-tighter text-zinc-900 mb-4">All <span className="font-medium text-emerald-600">financial calculators</span></h2>
+        <p className="text-zinc-600 font-light text-base sm:text-lg leading-relaxed">Free, instant and private — every calculation runs in your browser. Download a branded PDF report from any tool.</p>
+      </FadeIn>
+      <div className="grid sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-5">
+        {CALCULATORS.filter((c) => c.slug).map((c, i) => {
+          const Icon = CALC_ICONS[c.id] || Calculator;
+          return (
+            <FadeIn key={c.id} delay={(i % 4) * 75} direction="up">
+              <Link to={calculatorPath(c)} className="group h-full flex flex-col bg-white border border-zinc-200 rounded-[1.5rem] p-6 hover:border-emerald-300 hover:shadow-xl hover:shadow-emerald-100/40 transition-all">
+                <div className="flex items-center justify-between mb-5">
+                  <span className="w-11 h-11 rounded-xl bg-emerald-50 flex items-center justify-center"><Icon className="w-5 h-5 text-emerald-600" /></span>
+                  {c.isNew && <span className="text-[10px] font-bold tracking-widest uppercase text-emerald-700 bg-emerald-50 border border-emerald-100 px-2.5 py-1 rounded-full">New</span>}
+                </div>
+                <h3 className="text-lg font-medium text-zinc-900 mb-2 group-hover:text-emerald-700 transition-colors">{c.title.split(' – ')[0]}</h3>
+                <p className="text-sm text-zinc-500 font-light leading-relaxed">{c.description}</p>
+                <span className="mt-auto pt-5 inline-flex items-center text-sm font-medium text-zinc-500 group-hover:text-emerald-600 transition-colors">Open calculator <ArrowUpRight className="w-4 h-4 ml-1" /></span>
+              </Link>
+            </FadeIn>
+          );
+        })}
+      </div>
+    </div>
+  </section>
+);
+
+// --- 404 PAGE ---
+const NotFoundPage = () => (
+  <div className="pt-32 pb-24 animate-in fade-in duration-700 text-left bg-zinc-50 min-h-screen">
+    <section className="px-page w-full max-w-[1800px] mx-auto py-16 lg:py-24">
+      <p className="text-[10px] font-bold tracking-widest uppercase text-emerald-600 mb-6">Error 404</p>
+      <h1 className="text-4xl sm:text-5xl md:text-6xl lg:text-7xl font-light tracking-tighter text-zinc-950 mb-6 leading-[1.05]">
+        This page <br /><span className="font-medium text-emerald-600">doesn't exist.</span>
+      </h1>
+      <p className="text-base sm:text-lg text-zinc-500 font-light leading-relaxed mb-10 max-w-2xl">The link may be broken or the page may have moved. Head back home or explore our financial calculators.</p>
+      <div className="flex flex-col sm:flex-row gap-4">
+        <Link to="/" className="inline-flex items-center justify-center gap-2 bg-[#18181b] text-white px-8 py-4 rounded-xl font-medium hover:bg-emerald-600 transition-colors">Go to Home <ArrowRight className="w-4 h-4" /></Link>
+        <Link to="/calculators" className="inline-flex items-center justify-center gap-2 bg-white text-zinc-900 border border-zinc-200 px-8 py-4 rounded-xl font-medium hover:border-emerald-300 transition-colors">Explore Calculators</Link>
+      </div>
+    </section>
+  </div>
+);
 
 // --- LEGAL PAGE COMPONENT ---
 const LegalPage = ({ title }) => {
@@ -4749,7 +4808,7 @@ const LegalPage = ({ title }) => {
 
   return (
     <div className="pt-32 pb-24 animate-in fade-in duration-700 text-left bg-zinc-50 min-h-screen">
-      <section className="px-6 sm:px-10 lg:px-16 xl:px-24 w-full max-w-[1200px] mx-auto py-16">
+      <section className="px-page w-full max-w-[1200px] mx-auto py-16">
         <h1 className="text-4xl sm:text-5xl font-light tracking-tighter text-zinc-950 mb-8">{title}</h1>
         <div className="prose prose-zinc max-w-none font-light leading-relaxed text-zinc-600 bg-white p-8 sm:p-12 rounded-[2rem] border border-zinc-200 shadow-xl shadow-zinc-200/30">
           {renderContent()}
@@ -4764,7 +4823,11 @@ const AskGeoApp = () => {
 
   const [isScrolled, setIsScrolled] = useState(false);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
-  const [currentPage, setCurrentPage] = useState('home');
+  const location = useLocation();
+  const navigate = useNavigate();
+  const currentPage = pageKeyFromPath(location.pathname);
+  // Original API kept: setCurrentPage('about') now navigates to a real URL.
+  const setCurrentPage = (key) => navigate(PAGE_PATHS[key] || '/');
   const [isContactModalOpen, setContactModalOpen] = useState(false);
   const [contactModalTitle, setContactModalTitle] = useState('');
 
@@ -4775,9 +4838,21 @@ const AskGeoApp = () => {
 
   useEffect(() => {
     const handleScroll = () => setIsScrolled(window.scrollY > 20);
-    window.addEventListener('scroll', handleScroll);
+    handleScroll();
+    window.addEventListener('scroll', handleScroll, { passive: true });
     return () => window.removeEventListener('scroll', handleScroll);
   }, []);
+
+  // Per-URL title / meta / canonical / JSON-LD on client navigation.
+  useEffect(() => {
+    applyHead(getRouteMeta(location.pathname));
+  }, [location.pathname]);
+
+  // Scroll to top on page change (tab switches inside calculators keep position).
+  useEffect(() => {
+    setMobileMenuOpen(false);
+    if (!location.state?.keepScroll) window.scrollTo(0, 0);
+  }, [location.pathname]);
 
   return (
     <div className="min-h-screen bg-zinc-50 text-zinc-900 font-sans selection:bg-emerald-200 selection:text-zinc-900 overflow-x-hidden text-left">
@@ -4796,93 +4871,101 @@ const AskGeoApp = () => {
       `}</style>
 
       {/* --- Minimal Navigation --- */}
-      <nav className={`fixed w-full z-50 transition-all duration-500 ${
+      <header className={`fixed w-full z-50 transition-all duration-500 ${
         isScrolled ? 'bg-white/95 backdrop-blur-xl border-b border-zinc-200/50 py-4 shadow-sm' : 'bg-transparent py-6'
       }`}>
-        <div className="w-full max-w-[1800px] mx-auto px-6 sm:px-10 lg:px-16 xl:px-24 flex justify-between items-center">
-          <div className="flex items-center gap-3 group cursor-pointer" onClick={() => { setCurrentPage('home'); window.scrollTo(0,0); }}>
-            <img src="https://static.wixstatic.com/media/548938_d02490efa777416caf274ba6f2482d6e~mv2.png" alt="Ask Geo" className="h-10 sm:h-12 w-auto object-contain transition-transform duration-500 group-hover:scale-105" />
-          </div>
+        <div className="w-full px-shell flex justify-between items-center">
+          <Link to="/" aria-label="Ask Geo home" className="flex items-center gap-3 group cursor-pointer">
+            <img src="https://static.wixstatic.com/media/548938_d02490efa777416caf274ba6f2482d6e~mv2.png" alt="Ask Geo" width="160" height="48" fetchpriority="high" decoding="async" className="h-10 sm:h-12 w-auto object-contain transition-transform duration-500 group-hover:scale-105" />
+          </Link>
 
-          <div className="hidden lg:flex items-center gap-8 xl:gap-12">
+          <nav aria-label="Main" className="hidden lg:flex items-center gap-8 xl:gap-12">
             {['HOME', 'ABOUT', 'SERVICES', 'INSIGHTS', 'CONTACT'].map((item) => {
               const pageKey = item.toLowerCase();
               const isActive = currentPage === pageKey;
               return (
-                <button 
+                <Link 
                   key={item} 
-                  onClick={() => { setCurrentPage(pageKey); window.scrollTo(0,0); }} 
+                  to={PAGE_PATHS[pageKey]}
+                  aria-current={isActive ? 'page' : undefined}
                   className={`text-[10px] xl:text-xs font-bold tracking-widest transition-colors relative py-2 after:absolute after:bottom-0 after:left-0 after:h-[2px] after:bg-emerald-500 after:transition-all after:duration-300 ${isActive ? 'text-zinc-900 after:w-full' : 'text-zinc-500 hover:text-zinc-900 after:w-0 hover:after:w-full'}`}
                 >
                   {item}
-                </button>
+                </Link>
               );
             })}
             
-            <button 
-              onClick={() => { setCurrentPage('tools'); window.scrollTo(0,0); }} 
+            <Link 
+              to={PAGE_PATHS.tools}
               className={`text-[10px] xl:text-xs font-bold tracking-widest px-6 py-3 rounded-xl border-2 transition-all flex items-center gap-2 ${currentPage === 'tools' ? 'bg-emerald-50 border-emerald-200 text-emerald-700 shadow-sm' : 'bg-zinc-900 border-zinc-900 text-white hover:bg-emerald-600 hover:border-emerald-600 shadow-lg'}`}
             >
               <Sparkles className="w-4 h-4" /> EXPLORE TOOLS
-            </button>
-          </div>
+            </Link>
+          </nav>
 
-          <button className="lg:hidden text-zinc-900 p-2 bg-white rounded-lg shadow-sm border border-zinc-100" onClick={() => setMobileMenuOpen(!mobileMenuOpen)}>
+          <button type="button" aria-label={mobileMenuOpen ? 'Close menu' : 'Open menu'} aria-expanded={mobileMenuOpen} className="lg:hidden text-zinc-900 p-2 bg-white rounded-lg shadow-sm border border-zinc-100" onClick={() => setMobileMenuOpen(!mobileMenuOpen)}>
             {mobileMenuOpen ? <X strokeWidth={1.5} className="w-6 h-6" /> : <Menu strokeWidth={1.5} className="w-6 h-6" />}
           </button>
         </div>
 
         {/* Mobile Menu */}
-        <div className={`lg:hidden absolute top-full left-0 w-full bg-white border-b border-zinc-200 py-6 px-6 flex flex-col gap-6 shadow-2xl transition-all duration-300 origin-top ${mobileMenuOpen ? 'scale-y-100 opacity-100' : 'scale-y-0 opacity-0'}`}>
+        <nav aria-label="Mobile" className={`lg:hidden absolute top-full left-0 w-full bg-white border-b border-zinc-200 py-6 px-shell flex flex-col gap-6 shadow-2xl transition-all duration-300 origin-top ${mobileMenuOpen ? 'scale-y-100 opacity-100' : 'scale-y-0 opacity-0'}`}>
           {['HOME', 'ABOUT', 'SERVICES', 'INSIGHTS', 'CONTACT'].map((item) => {
             const pageKey = item.toLowerCase();
             const isActive = currentPage === pageKey;
             return (
-              <button 
+              <Link 
                 key={item} 
-                onClick={() => { setCurrentPage(pageKey); setMobileMenuOpen(false); window.scrollTo(0,0); }} 
+                to={PAGE_PATHS[pageKey]}
+                tabIndex={mobileMenuOpen ? 0 : -1}
+                aria-current={isActive ? 'page' : undefined}
                 className={`text-sm font-bold tracking-widest text-left flex items-center gap-3 p-2 rounded-lg ${isActive ? 'bg-emerald-50 text-emerald-700' : 'text-zinc-600 hover:bg-zinc-50'}`}
               >
                 {item}
-              </button>
+              </Link>
             );
           })}
           <div className="h-px bg-zinc-100 w-full"></div>
-          <button 
-            onClick={() => { setCurrentPage('tools'); setMobileMenuOpen(false); window.scrollTo(0,0); }} 
+          <Link 
+            to={PAGE_PATHS.tools}
+            tabIndex={mobileMenuOpen ? 0 : -1}
             className="mt-2 bg-zinc-900 text-white text-sm font-bold tracking-widest py-4 rounded-xl flex items-center justify-center gap-2 active:bg-emerald-600 transition-colors shadow-lg"
           >
             <Sparkles className="w-5 h-5" /> EXPLORE TOOLS
-          </button>
-        </div>
-      </nav>
+          </Link>
+        </nav>
+      </header>
 
       {/* --- PAGE ROUTER MAIN --- */}
-      <main>
-        {currentPage === 'home' && <HomePage setCurrentPage={setCurrentPage} openContactModal={openContactModal} />}
-        {currentPage === 'about' && <AboutPage setCurrentPage={setCurrentPage} openContactModal={openContactModal} />}
-        {currentPage === 'services' && <ServicesPage setCurrentPage={setCurrentPage} openContactModal={openContactModal} />}
-        {currentPage === 'insights' && <InsightsPage />}
-        {currentPage === 'contact' && <ContactPage />}
-        {currentPage === 'tools' && <CalculatorsPage setCurrentPage={setCurrentPage} openContactModal={openContactModal} />}
-        {currentPage === 'audit' && <FinancialAuditPage setCurrentPage={setCurrentPage} openContactModal={openContactModal} />}
-        
-        {currentPage === 'legal-privacy' && <LegalPage title="Privacy Policy" />}
-        {currentPage === 'legal-terms' && <LegalPage title="Terms of Service" />}
-        {currentPage === 'legal-disclosure' && <LegalPage title="Disclosure" />}
-        {currentPage === 'legal-regulatory' && <LegalPage title="Regulatory Information" />}
+      <main id="main">
+        <Routes>
+          <Route path="/" element={<HomePage setCurrentPage={setCurrentPage} openContactModal={openContactModal} />} />
+          <Route path="/about" element={<AboutPage setCurrentPage={setCurrentPage} openContactModal={openContactModal} />} />
+          <Route path="/services" element={<ServicesPage setCurrentPage={setCurrentPage} openContactModal={openContactModal} />} />
+          <Route path="/insights" element={<InsightsPage />} />
+          <Route path="/insights/:slug" element={<InsightsPage />} />
+          <Route path="/contact" element={<ContactPage />} />
+          <Route path="/calculators" element={<CalculatorsPage setCurrentPage={setCurrentPage} openContactModal={openContactModal} />} />
+          <Route path="/calculators/:calcSlug" element={<CalculatorsPage setCurrentPage={setCurrentPage} openContactModal={openContactModal} />} />
+          <Route path="/financial-goal-audit" element={<FinancialAuditPage setCurrentPage={setCurrentPage} openContactModal={openContactModal} />} />
+          <Route path="/privacy-policy" element={<LegalPage title="Privacy Policy" />} />
+          <Route path="/terms-of-service" element={<LegalPage title="Terms of Service" />} />
+          <Route path="/disclosure" element={<LegalPage title="Disclosure" />} />
+          <Route path="/regulatory-information" element={<LegalPage title="Regulatory Information" />} />
+          <Route path="*" element={<NotFoundPage />} />
+        </Routes>
       </main>
 
       {/* --- Clean Align-Left Footer --- */}
-      <footer className="bg-[#09090b] text-[#a1a1aa] pt-24 pb-12 px-6 sm:px-10 lg:px-16 xl:px-24 border-t border-zinc-900 text-left">
-        <div className="w-full max-w-[1800px] mx-auto">
+      <footer className="bg-[#09090b] text-[#a1a1aa] pt-24 pb-12 px-shell border-t border-zinc-900 text-left">
+        <div className="w-full">
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-12 gap-12 lg:gap-16 mb-16 border-b border-zinc-800 pb-16">
             
             {/* Brand Column */}
             <div className="lg:col-span-5 xl:col-span-6">
-              <div className="flex items-center gap-3 group cursor-pointer mb-8 w-fit" onClick={() => { setCurrentPage('home'); window.scrollTo(0,0); }}>
-                <img src="https://static.wixstatic.com/media/548938_8a6929f000414ad19da4274d179ec4d1~mv2.png" alt="Ask Geo" className="h-10 sm:h-12 w-auto object-contain transition-transform duration-500 group-hover:scale-105" />
-              </div>
+              <Link to="/" aria-label="Ask Geo home" className="flex items-center gap-3 group cursor-pointer mb-8 w-fit">
+                <img src="https://static.wixstatic.com/media/548938_8a6929f000414ad19da4274d179ec4d1~mv2.png" alt="Ask Geo" width="160" height="48" loading="lazy" decoding="async" className="h-10 sm:h-12 w-auto object-contain transition-transform duration-500 group-hover:scale-105" />
+              </Link>
               <p className="text-sm sm:text-base font-light leading-relaxed max-w-sm text-zinc-400">
                 A premier financial advisory firm dedicated to building, managing, and preserving wealth through highly customized, data-driven strategies and optimized planning.
               </p>
@@ -4892,8 +4975,9 @@ const AskGeoApp = () => {
             <div className="lg:col-span-3 lg:col-start-7">
               <h4 className="text-white font-medium mb-8 text-base">Quick Links</h4>
               <ul className="space-y-5 text-sm sm:text-base font-light text-zinc-400 flex flex-col items-start">
-                <li><button onClick={() => { setCurrentPage('home'); window.scrollTo(0,0); }} className="hover:text-emerald-400 transition-colors text-left">Home</button></li>
-                <li><button onClick={() => { setCurrentPage('about'); window.scrollTo(0,0); }} className="hover:text-emerald-400 transition-colors text-left">About Geo</button></li>
+                <li><Link to={PAGE_PATHS['home']} className="hover:text-emerald-400 transition-colors text-left">Home</Link></li>
+                <li><Link to={PAGE_PATHS['about']} className="hover:text-emerald-400 transition-colors text-left">About Geo</Link></li>
+                <li><Link to={PAGE_PATHS.tools} className="hover:text-emerald-400 transition-colors text-left">Financial Calculators</Link></li>
                 <li><a href="https://ewa.njindiaonline.com/ewa/login" target="_blank" rel="noopener noreferrer" className="hover:text-emerald-400 transition-colors text-left block">eWealth Login</a></li>
                 <li><a href="https://cdesk.njwealth.in/cdesk/login" target="_blank" rel="noopener noreferrer" className="hover:text-emerald-400 transition-colors text-left block">ClientDesk Login</a></li>
               </ul>
@@ -4903,10 +4987,10 @@ const AskGeoApp = () => {
             <div className="lg:col-span-3">
               <h4 className="text-white font-medium mb-8 text-base">Legal</h4>
               <ul className="space-y-5 text-sm sm:text-base font-light text-zinc-400 flex flex-col items-start">
-                <li><button onClick={() => { setCurrentPage('legal-privacy'); window.scrollTo(0,0); }} className="hover:text-emerald-400 transition-colors text-left">Privacy Policy</button></li>
-                <li><button onClick={() => { setCurrentPage('legal-terms'); window.scrollTo(0,0); }} className="hover:text-emerald-400 transition-colors text-left">Terms of Service</button></li>
-                <li><button onClick={() => { setCurrentPage('legal-disclosure'); window.scrollTo(0,0); }} className="hover:text-emerald-400 transition-colors text-left">Disclosure</button></li>
-                <li><button onClick={() => { setCurrentPage('legal-regulatory'); window.scrollTo(0,0); }} className="hover:text-emerald-400 transition-colors text-left">Regulatory Information</button></li>
+                <li><Link to={PAGE_PATHS['legal-privacy']} className="hover:text-emerald-400 transition-colors text-left">Privacy Policy</Link></li>
+                <li><Link to={PAGE_PATHS['legal-terms']} className="hover:text-emerald-400 transition-colors text-left">Terms of Service</Link></li>
+                <li><Link to={PAGE_PATHS['legal-disclosure']} className="hover:text-emerald-400 transition-colors text-left">Disclosure</Link></li>
+                <li><Link to={PAGE_PATHS['legal-regulatory']} className="hover:text-emerald-400 transition-colors text-left">Regulatory Information</Link></li>
               </ul>
             </div>
           </div>
@@ -4915,7 +4999,7 @@ const AskGeoApp = () => {
             <p>© {new Date().getFullYear()} Ask Geo Financial Services. All rights reserved.</p>
             <div className="flex gap-6">
               <p className="flex items-center gap-2"><MapPin className="w-4 h-4" /> Pune, Maharashtra</p>
-              <p className="flex items-center gap-2"><Phone className="w-4 h-4" /> +91 99606 24271</p>
+              <a href="tel:+919960624271" className="flex items-center gap-2 hover:text-emerald-400 transition-colors"><Phone className="w-4 h-4" /> +91 99606 24271</a>
             </div>
           </div>
         </div>
@@ -4928,3 +5012,5 @@ const AskGeoApp = () => {
 };
 
 export default AskGeoApp;
+
+export { FadeIn, GeoButton, LeadCaptureModal, formatCurrency, generateReport };

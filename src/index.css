@@ -1,3 +1,26 @@
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
+
+/*
+ * Site gutters.
+ *  .px-shell  -> header, footer and pre-footer CTA: 1.5% left/right
+ *  .px-page   -> every other section:               3%   left/right
+ * On very small phones a 16px floor stops content touching the screen edge
+ * (1.5% of a 375px screen would be ~5px).
+ */
+@layer utilities {
+  .px-shell { padding-left: 1.5%; padding-right: 1.5%; }
+  .px-page  { padding-left: 3%;   padding-right: 3%; }
+  @media (max-width: 639px) {
+    .px-shell { padding-left: max(1.5%, 16px); padding-right: max(1.5%, 16px); }
+    .px-page  { padding-left: max(3%, 16px);   padding-right: max(3%, 16px); }
+  }
+  .hide-scrollbar { scrollbar-width: none; -ms-overflow-style: none; }
+  .hide-scrollbar::-webkit-scrollbar { display: none; }
+}
+
+html { -webkit-text-size-adjust: 100%; }
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; scroll-behavior: auto !important; }
+}

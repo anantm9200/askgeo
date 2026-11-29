@@ -1,39 +1,64 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en-IN" class="ag-loading">
   <head>
     <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <meta name="theme-color" content="#09090b" />
+    <meta name="format-detection" content="telephone=no" />
+    <!--app-csp-->
+    <!--app-head-->
 
     <!-- Ask Geo Favicon -->
-    <link
-      rel="icon"
-      type="image/png"
-      href="https://static.wixstatic.com/media/548938_67609f3528de4cf68047e202c2ee9d47~mv2.png"
-    />
-    <link
-      rel="apple-touch-icon"
-      type="image/png"
-      href="https://static.wixstatic.com/media/548938_67609f3528de4cf68047e202c2ee9d47~mv2.png"
-    />
+    <link rel="icon" type="image/png" href="https://static.wixstatic.com/media/548938_67609f3528de4cf68047e202c2ee9d47~mv2.png" />
+    <link rel="apple-touch-icon" type="image/png" href="https://static.wixstatic.com/media/548938_67609f3528de4cf68047e202c2ee9d47~mv2.png" />
+    <link rel="manifest" href="/site.webmanifest" />
+    <link rel="preconnect" href="https://static.wixstatic.com" crossorigin />
+    <link rel="preload" as="image" href="https://static.wixstatic.com/media/548938_d02490efa777416caf274ba6f2482d6e~mv2.png" fetchpriority="high" />
+    <link rel="alternate" type="text/plain" title="LLM summary" href="/llms.txt" />
 
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta name="theme-color" content="#09090b" />
-
-    <meta
-      name="description"
-      content="Expert financial planning, wealth management, and portfolio management. Ask Geo provides data-driven strategies and AI-optimized financial architecture."
-    />
-
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link
-      href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap"
-      rel="stylesheet"
-    />
-
-    <title>Ask Geo | Financial Architecture & Wealth Management</title>
+    <style>
+      /* ---------- Preloader (inline so it paints before any JS/CSS download) ---------- */
+      #ag-preloader{position:fixed;inset:0;z-index:9999;display:flex;align-items:center;justify-content:center;background:#fafafa;
+        background-image:radial-gradient(#e5e7eb 1px,transparent 1px);background-size:24px 24px;
+        transition:opacity .6s cubic-bezier(.22,1,.36,1),visibility .6s,transform .6s cubic-bezier(.22,1,.36,1);
+        animation:ag-failsafe 0s linear 8s forwards}
+      #ag-preloader.ag-done{opacity:0;visibility:hidden;transform:scale(1.02);pointer-events:none}
+      .ag-glow{position:absolute;width:420px;height:420px;border-radius:9999px;background:rgba(16,185,129,.18);filter:blur(90px);animation:ag-breathe 2.4s ease-in-out infinite}
+      .ag-core{position:relative;display:flex;flex-direction:column;align-items:center;gap:28px}
+      .ag-ring{position:relative;width:132px;height:132px;display:flex;align-items:center;justify-content:center}
+      .ag-ring svg{position:absolute;inset:0;width:100%;height:100%;animation:ag-spin 1.6s linear infinite}
+      .ag-ring circle{fill:none;stroke-linecap:round}
+      .ag-track{stroke:#e4e4e7;stroke-width:2}
+      .ag-arc{stroke:#059669;stroke-width:2.5;stroke-dasharray:90 300;animation:ag-dash 1.6s ease-in-out infinite}
+      .ag-logo{width:84px;height:auto;animation:ag-pop .9s cubic-bezier(.22,1,.36,1) both}
+      .ag-bar{width:180px;height:2px;border-radius:2px;background:#e4e4e7;overflow:hidden}
+      .ag-bar span{display:block;height:100%;width:40%;border-radius:2px;background:linear-gradient(90deg,#10b981,#059669);animation:ag-slide 1.2s cubic-bezier(.65,0,.35,1) infinite}
+      .ag-tag{font:600 10px/1 ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;letter-spacing:.32em;text-transform:uppercase;color:#a1a1aa}
+      .ag-tag b{color:#059669;font-weight:600}
+      @keyframes ag-spin{to{transform:rotate(360deg)}}
+      @keyframes ag-dash{0%{stroke-dasharray:1 300;stroke-dashoffset:0}50%{stroke-dasharray:140 300;stroke-dashoffset:-40}100%{stroke-dasharray:1 300;stroke-dashoffset:-260}}
+      @keyframes ag-slide{0%{transform:translateX(-110%)}100%{transform:translateX(260%)}}
+      @keyframes ag-breathe{0%,100%{transform:scale(.92);opacity:.7}50%{transform:scale(1.05);opacity:1}}
+      @keyframes ag-pop{from{opacity:0;transform:scale(.85)}to{opacity:1;transform:scale(1)}}
+      @keyframes ag-failsafe{to{opacity:0;visibility:hidden;pointer-events:none}}
+      @media (prefers-reduced-motion:reduce){.ag-ring svg,.ag-arc,.ag-bar span,.ag-glow{animation:none}}
+      html.ag-loading,html.ag-loading body{overflow:hidden}
+    </style>
+    <noscript><style>#ag-preloader{display:none}html.ag-loading,html.ag-loading body{overflow:auto}</style></noscript>
   </head>
   <body>
-    <div id="root"></div>
+    <div id="ag-preloader" role="status" aria-live="polite" aria-label="Loading Ask Geo">
+      <div class="ag-glow"></div>
+      <div class="ag-core">
+        <div class="ag-ring">
+          <svg viewBox="0 0 132 132" aria-hidden="true"><circle class="ag-track" cx="66" cy="66" r="62"/><circle class="ag-arc" cx="66" cy="66" r="62"/></svg>
+          <img class="ag-logo" src="https://static.wixstatic.com/media/548938_d02490efa777416caf274ba6f2482d6e~mv2.png" alt="" width="84" height="25" />
+        </div>
+        <div class="ag-bar"><span></span></div>
+        <div class="ag-tag">Ask Geo · <b>Financial Architecture</b></div>
+      </div>
+    </div>
+    <div id="root"><!--app-html--></div>
     <script type="module" src="/src/main.jsx"></script>
   </body>
 </html>
