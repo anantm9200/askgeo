@@ -67,9 +67,9 @@ export const normalizePath = (pathname = '/') => {
 export const CALCULATORS = [
   {
     id: 'audit', slug: null, name: 'Goal Audit', category: 'Planning',
-    title: 'Free Financial Calculators India – SIP, EMI, Retirement & Goal Planning',
+    title: 'Free Financial Calculators – SIP, EMI & Retirement',
     h1a: 'The Math of', h1b: 'Wealth Creation.',
-    description: 'Free financial calculators for Indian investors: SIP, step-up SIP, lumpsum, SWP, EMI, FD, RD, PPF, NPS, CAGR, inflation, retirement, FIRE and goal planning, plus a guided financial goal audit.',
+    description: 'Free SIP, EMI, SWP, FD, RD, PPF, NPS, CAGR, inflation, retirement, FIRE and goal calculators for Indian investors, plus a guided financial goal audit.',
     intro: 'A guided financial discovery audit that checks your readiness, risk comfort, goals and suitability before showing any strategy.',
   },
   {
@@ -102,7 +102,7 @@ export const CALCULATORS = [
     id: 'stp', slug: 'stp-calculator', name: 'STP to SIP', category: 'Investing',
     title: 'STP Calculator – Systematic Transfer Plan Returns',
     h1a: 'STP', h1b: 'Calculator.',
-    description: 'Plan a Systematic Transfer Plan: park a lumpsum in a lower-risk fund and transfer it monthly into an equity fund. See the combined value at the end of the transfer period.',
+    description: 'Plan a Systematic Transfer Plan: park a lumpsum in a low-risk fund, move it monthly into equity, and see the combined value at the end.',
     formula: 'The source balance earns the source return each month while a fixed amount moves to the target fund, where each transfer compounds at the target return.',
     howTo: ['Enter the lumpsum you want to deploy.', 'Choose the number of monthly transfers.', 'Set the expected returns of the source and target funds.', 'Review the projected combined value.'],
     faqs: [
@@ -139,7 +139,7 @@ export const CALCULATORS = [
   },
   {
     id: 'emimatch', slug: 'emi-match-sip-calculator', name: 'EMI Match SIP', category: 'Loans',
-    title: 'EMI Match SIP Calculator – Buy With a SIP Instead of a Loan',
+    title: 'EMI Match SIP Calculator – Buy Without a Loan',
     h1a: 'EMI Match', h1b: 'SIP Calculator.',
     description: 'Find out whether investing your would-be EMI in a SIP lets you buy a car, bike or gadget outright, and how much interest you save.',
     formula: 'Loan EMI is computed on (asset cost − down payment); the same monthly amount is projected as a SIP at the expected return over the same tenure.',
@@ -165,7 +165,7 @@ export const CALCULATORS = [
   },
   {
     id: 'smartemi', slug: 'zero-cost-emi-calculator', name: 'Zero-Cost EMI', category: 'Loans',
-    title: 'Zero-Cost EMI Calculator – Recover Loan Interest With a SIP',
+    title: 'Zero-Cost EMI Calculator – Recover Loan Interest',
     h1a: 'Zero-Cost EMI', h1b: 'Calculator.',
     description: 'Work out the parallel SIP needed alongside your EMI so that the SIP corpus recovers the total interest (or the full amount) you pay on your loan.',
     formula: 'Required SIP = target recovery amount × r ÷ ((1 + r)^n − 1), with r = monthly SIP return and n = loan months.',
@@ -191,7 +191,7 @@ export const CALCULATORS = [
   },
   {
     id: 'fire', slug: 'fire-calculator', name: 'F.I.R.E Target', category: 'Retirement',
-    title: 'FIRE Calculator India – Financial Independence, Retire Early',
+    title: 'FIRE Calculator India – Retire Early Corpus',
     h1a: 'F.I.R.E.', h1b: 'Calculator.',
     description: 'Estimate the corpus you need for Financial Independence and Early Retirement based on today\'s expenses, inflation and years to retirement.',
     formula: 'Target corpus = (current annual expenses × (1 + inflation)^years) × 30.',
@@ -204,7 +204,7 @@ export const CALCULATORS = [
   },
   {
     id: 'goal', slug: 'goal-planner-calculator', name: 'Goal Planner', category: 'Planning',
-    title: 'Goal Planner Calculator – Monthly SIP Needed for Any Goal',
+    title: 'Goal Planner Calculator – SIP Needed for a Goal',
     h1a: 'Goal Planner', h1b: 'Calculator.',
     description: 'Work backwards from a target amount to find the monthly SIP you need to reach it in a given number of years.',
     formula: 'Required SIP = Goal × r ÷ ((1 + r)^n − 1), with r = monthly return and n = months.',
@@ -283,7 +283,7 @@ export const CALCULATORS = [
   },
   {
     id: 'nps', slug: 'nps-calculator', name: 'NPS Pension', category: 'Retirement', isNew: true,
-    title: 'NPS Calculator – National Pension System Corpus & Pension',
+    title: 'NPS Calculator – Corpus & Monthly Pension',
     h1a: 'NPS Pension', h1b: 'Calculator.',
     description: 'Estimate your NPS corpus at 60, the tax-free lumpsum you can withdraw and the monthly pension from the annuity portion.',
     formula: 'Corpus = monthly contribution compounded monthly until 60; pension = (corpus × annuity %) × annuity rate ÷ 12.',
@@ -309,7 +309,7 @@ export const CALCULATORS = [
   },
   {
     id: 'inflation', slug: 'inflation-calculator', name: 'Inflation', category: 'Planning', isNew: true,
-    title: 'Inflation Calculator India – Future Cost & Purchasing Power',
+    title: 'Inflation Calculator – Future Cost & Buying Power',
     h1a: 'Inflation', h1b: 'Calculator.',
     description: 'See what today\'s expenses will cost in the future and how much purchasing power your money loses to inflation.',
     formula: 'Future cost = Today\'s cost × (1 + inflation)^years; future purchasing power = Amount ÷ (1 + inflation)^years.',
@@ -322,7 +322,7 @@ export const CALCULATORS = [
   },
   {
     id: 'retirement', slug: 'retirement-calculator', name: 'Retirement Planner', category: 'Retirement', isNew: true,
-    title: 'Retirement Calculator India – Corpus & Monthly SIP Needed',
+    title: 'Retirement Calculator – Corpus & SIP Needed',
     h1a: 'Retirement', h1b: 'Planner.',
     description: 'Estimate the retirement corpus you need, adjusted for inflation and life expectancy, and the monthly SIP required to get there.',
     formula: 'Corpus = present value at retirement of inflation-rising expenses over retirement years (real return = (1 + post-retirement return) ÷ (1 + inflation) − 1); SIP closes the gap after your existing savings grow.',
@@ -395,7 +395,7 @@ export const articleBySlug = (slug) => ARTICLES.find((a) => a.slug === slug);
 const STATIC_PAGES = {
   '/': {
     title: 'Ask Geo | Financial Planning & Wealth Management in Pune',
-    description: 'Ask Geo is a Pune-based financial planning and wealth management practice led by Geo Thomas, offering goal-based planning, portfolio architecture and free SIP, EMI and retirement calculators.',
+    description: 'Pune-based financial planning and wealth management led by Geo Thomas: goal-based planning, portfolio architecture and free SIP, EMI and retirement calculators.',
     type: 'WebPage', crumb: null,
   },
   '/about': {
@@ -404,7 +404,7 @@ const STATIC_PAGES = {
     type: 'AboutPage', crumb: 'About',
   },
   '/services': {
-    title: 'Financial Planning, Wealth & Portfolio Management Services | Ask Geo',
+    title: 'Financial Planning & Wealth Management Services | Ask Geo',
     description: 'Goal-based financial planning, wealth management, portfolio architecture and onboarding for individuals and families across India.',
     type: 'WebPage', crumb: 'Services',
   },
