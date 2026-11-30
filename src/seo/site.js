@@ -11,7 +11,7 @@ export const SITE = {
   url: (envSiteUrl || 'https://www.askgeo.in').replace(/\/$/, ''),
   logo: 'https://static.wixstatic.com/media/548938_d02490efa777416caf274ba6f2482d6e~mv2.png',
   ogImage: 'https://static.wixstatic.com/media/548938_d02490efa777416caf274ba6f2482d6e~mv2.png',
-  founderImage: 'https://static.wixstatic.com/media/548938_b7923b7ddd8e422fb65978d9d97184a2~mv2.jpg',
+  founderImage: '/images/geo-thomas-1200.webp',
   email: 'geoconsultant@gmail.com',
   phone: '+919960624271',
   phoneDisplay: '+91 99606 24271',
@@ -474,7 +474,7 @@ const founderNode = () => ({
   '@type': 'Person',
   '@id': FOUNDER_ID,
   name: SITE.founder,
-  image: SITE.founderImage,
+  image: `${SITE.url}${SITE.founderImage}`,
   jobTitle: 'Founder & Financial Planner',
   worksFor: { '@id': ORG_ID },
 });

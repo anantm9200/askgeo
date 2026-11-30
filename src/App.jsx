@@ -1805,11 +1805,11 @@ const SipSmartSummary = ({ monthlyInvestment, years, expectedReturn, totalInvest
           <div className="grid grid-cols-2 gap-3 min-w-full lg:min-w-[340px]">
             <div className="bg-zinc-50 border border-zinc-100 rounded-2xl p-4">
               <p className="text-[10px] font-bold tracking-widest uppercase text-zinc-500 mb-2">5-Year View</p>
-              <p className="text-xl font-light text-zinc-950">{formatCurrency(fiveYearValue)}</p>
+              <p className="text-base sm:text-xl font-light text-zinc-950 [overflow-wrap:anywhere]">{formatCurrency(fiveYearValue)}</p>
             </div>
             <div className="bg-zinc-50 border border-zinc-100 rounded-2xl p-4">
               <p className="text-[10px] font-bold tracking-widest uppercase text-zinc-500 mb-2">10-Year View</p>
-              <p className="text-xl font-light text-emerald-700">{formatCurrency(tenYearValue)}</p>
+              <p className="text-base sm:text-xl font-light text-emerald-700 [overflow-wrap:anywhere]">{formatCurrency(tenYearValue)}</p>
             </div>
           </div>
         </div>
@@ -2230,7 +2230,7 @@ const SipCalculatorWidget = () => {
   return (
     <>
       <div className="grid lg:grid-cols-12 gap-12 lg:gap-16 animate-in fade-in zoom-in-95 duration-500 text-left">
-        <div className="lg:col-span-7 space-y-8">
+        <div className="lg:col-span-7 space-y-8 min-w-0">
           <FadeIn delay={100} direction="left">
             <div className="flex flex-col sm:flex-row justify-between items-start sm:items-end gap-2 mb-4">
               <label className="text-xs font-medium tracking-widest text-zinc-500 uppercase">Monthly Investment</label>
@@ -2275,7 +2275,7 @@ const SipCalculatorWidget = () => {
           </FadeIn>
         </div>
 
-        <div className="lg:col-span-5 relative">
+        <div className="lg:col-span-5 relative min-w-0">
           <FadeIn delay={400} direction="zoom" className="bg-zinc-950 text-white p-8 lg:p-10 rounded-[2rem] h-full flex flex-col justify-between relative overflow-hidden shadow-2xl">
             <div className="absolute top-0 right-0 w-[250px] h-[250px] bg-[radial-gradient(circle_at_top_right,_var(--tw-gradient-stops))] from-emerald-500/30 to-transparent rounded-full blur-[50px] pointer-events-none"></div>
             
@@ -2292,7 +2292,7 @@ const SipCalculatorWidget = () => {
             
             <div className="pt-8 border-t border-zinc-800/80 relative z-10">
               <p className="text-[10px] sm:text-xs font-bold tracking-widest text-zinc-400 uppercase mb-3">Future Value</p>
-              <p className="text-4xl sm:text-5xl lg:text-6xl font-light text-white tracking-tight leading-none mb-8">{formatCurrency(maturityValue)}</p>
+              <p className="text-4xl sm:text-5xl lg:text-4xl xl:text-5xl 2xl:text-6xl font-light text-white tracking-tight leading-none [overflow-wrap:anywhere] mb-8">{formatCurrency(maturityValue)}</p>
               
               <GeoButton onClick={handleDownloadInitiate} wFull icon={Download}>
                 Download Strategy Report
@@ -2353,7 +2353,7 @@ const StepUpCalculatorWidget = () => {
   return (
     <>
       <div className="grid lg:grid-cols-12 gap-12 lg:gap-16 animate-in fade-in zoom-in-95 duration-500 text-left">
-        <div className="lg:col-span-7 space-y-6 lg:space-y-8">
+        <div className="lg:col-span-7 space-y-6 lg:space-y-8 min-w-0">
           <div className="bg-emerald-50 border border-emerald-200 p-5 rounded-2xl mb-4 shadow-sm">
             <p className="text-sm text-emerald-900 font-medium flex items-start gap-3">
                <Zap className="w-5 h-5 text-emerald-600 shrink-0 mt-0.5" />
@@ -2389,7 +2389,7 @@ const StepUpCalculatorWidget = () => {
             <input type="range" min="5" max="25" step="0.5" value={expectedReturn} onChange={(e) => setExpectedReturn(Number(e.target.value))} className="w-full h-2 bg-zinc-200 rounded-lg appearance-none cursor-pointer accent-emerald-600" />
           </FadeIn>
         </div>
-        <div className="lg:col-span-5 relative">
+        <div className="lg:col-span-5 relative min-w-0">
           <FadeIn delay={300} direction="zoom" className="bg-zinc-950 text-white p-8 lg:p-10 rounded-[2rem] h-full flex flex-col justify-between relative overflow-hidden shadow-2xl">
             <div className="absolute top-0 right-0 w-[200px] h-[200px] bg-[radial-gradient(circle_at_top_right,_var(--tw-gradient-stops))] from-emerald-500/20 to-transparent rounded-full blur-[40px] pointer-events-none"></div>
             <div className="space-y-6 relative z-10 mb-10">
@@ -2404,7 +2404,7 @@ const StepUpCalculatorWidget = () => {
             </div>
             <div className="pt-8 border-t border-zinc-800 relative z-10">
               <p className="text-[10px] sm:text-xs font-bold tracking-widest text-emerald-500/80 uppercase mb-3">Accelerated Future Value</p>
-              <p className="text-4xl sm:text-5xl lg:text-6xl font-light text-white tracking-tight leading-none mb-8">{formatCurrency(futureValue)}</p>
+              <p className="text-4xl sm:text-5xl lg:text-4xl xl:text-5xl 2xl:text-6xl font-light text-white tracking-tight leading-none [overflow-wrap:anywhere] mb-8">{formatCurrency(futureValue)}</p>
               
               <GeoButton onClick={handleDownloadInitiate} wFull icon={Download}>
                 Download Strategy Report
@@ -2467,7 +2467,7 @@ const StpToSipCalculatorWidget = () => {
   return (
     <>
       <div className="grid lg:grid-cols-12 gap-12 lg:gap-16 animate-in fade-in zoom-in-95 duration-500 text-left">
-        <div className="lg:col-span-7 space-y-6 lg:space-y-8">
+        <div className="lg:col-span-7 space-y-6 lg:space-y-8 min-w-0">
           <div className="bg-emerald-50 border border-emerald-200 p-5 rounded-2xl mb-4 shadow-sm">
             <p className="text-sm text-emerald-900 font-medium flex items-start gap-3">
                <RefreshCw className="w-5 h-5 text-emerald-600 shrink-0 mt-0.5" />
@@ -2503,7 +2503,7 @@ const StpToSipCalculatorWidget = () => {
             <input type="range" min="6" max="18" step="0.5" value={targetReturn} onChange={(e) => setTargetReturn(Number(e.target.value))} className="w-full h-2 bg-zinc-200 rounded-lg appearance-none cursor-pointer accent-emerald-600" />
           </FadeIn>
         </div>
-        <div className="lg:col-span-5 relative">
+        <div className="lg:col-span-5 relative min-w-0">
           <FadeIn delay={300} direction="zoom" className="bg-emerald-950 text-white p-8 lg:p-10 rounded-[2rem] h-full flex flex-col justify-between relative overflow-hidden shadow-2xl">
             <div className="absolute top-0 right-0 w-[260px] h-[260px] bg-[radial-gradient(circle_at_top_right,_var(--tw-gradient-stops))] from-emerald-500/20 to-transparent rounded-full blur-[50px] pointer-events-none"></div>
             <div className="space-y-6 relative z-10 mb-10">
@@ -2518,7 +2518,7 @@ const StpToSipCalculatorWidget = () => {
             </div>
             <div className="pt-8 border-t border-emerald-900/60 relative z-10">
               <p className="text-[10px] sm:text-xs font-bold tracking-widest text-emerald-300 uppercase mb-3">Projected Target Corpus</p>
-              <p className="text-4xl sm:text-5xl lg:text-6xl font-light text-white tracking-tight leading-none mb-5">{formatCurrency(targetCorpus)}</p>
+              <p className="text-4xl sm:text-5xl lg:text-4xl xl:text-5xl 2xl:text-6xl font-light text-white tracking-tight leading-none [overflow-wrap:anywhere] mb-5">{formatCurrency(targetCorpus)}</p>
               <p className="text-xs text-emerald-300 font-medium bg-emerald-900/30 inline-block px-4 py-2 rounded-lg border border-emerald-500/20 mb-8">Net gain over parked capital: {formatCurrency(wealthCreated)}</p>
               
               <GeoButton onClick={handleDownloadInitiate} wFull icon={Download}>
@@ -2571,7 +2571,7 @@ const EmiMatchSipWidget = () => {
   return (
     <>
       <div className="grid lg:grid-cols-12 gap-12 lg:gap-16 animate-in fade-in zoom-in-95 duration-500 text-left">
-        <div className="lg:col-span-7 space-y-6 lg:space-y-8">
+        <div className="lg:col-span-7 space-y-6 lg:space-y-8 min-w-0">
           <div className="bg-emerald-50 border border-emerald-200 p-5 rounded-2xl mb-4 shadow-sm">
             <p className="text-sm text-emerald-900 font-medium flex items-start gap-3">
                <Activity className="w-5 h-5 text-emerald-600 shrink-0 mt-0.5" />
@@ -2618,7 +2618,7 @@ const EmiMatchSipWidget = () => {
             </div>
           </FadeIn>
         </div>
-        <div className="lg:col-span-5 relative">
+        <div className="lg:col-span-5 relative min-w-0">
           <FadeIn delay={300} direction="zoom" className="bg-zinc-950 text-white p-8 lg:p-10 rounded-[2rem] h-full flex flex-col justify-between relative overflow-hidden shadow-2xl">
             <div className="absolute top-0 right-0 w-[260px] h-[260px] bg-[radial-gradient(circle_at_top_right,_var(--tw-gradient-stops))] from-emerald-500/20 to-transparent rounded-full blur-[50px] pointer-events-none"></div>
             <div className="space-y-6 relative z-10 mb-10">
@@ -2633,7 +2633,7 @@ const EmiMatchSipWidget = () => {
             </div>
             <div className="pt-8 border-t border-zinc-800 relative z-10">
               <p className="text-[10px] sm:text-xs font-bold tracking-widest text-white uppercase mb-3">If EMI amount were invested instead</p>
-              <p className="text-4xl sm:text-5xl lg:text-6xl font-light text-white tracking-tight leading-none mb-5">{formatCurrency(investedEmiCorpus)}</p>
+              <p className="text-4xl sm:text-5xl lg:text-4xl xl:text-5xl 2xl:text-6xl font-light text-white tracking-tight leading-none [overflow-wrap:anywhere] mb-5">{formatCurrency(investedEmiCorpus)}</p>
               <p className={`text-xs font-medium inline-block px-4 py-2 rounded-lg border mb-8 ${decisionGap >= 0 ? 'text-emerald-300 bg-emerald-900/30 border-emerald-500/20' : 'text-zinc-300 bg-zinc-800/50 border-zinc-600'}`}>
                 Net difference vs asset cost: {formatCurrency(decisionGap)}
               </p>
@@ -2684,7 +2684,7 @@ const EmiVsSipCalculatorWidget = () => {
   return (
     <>
       <div className="grid lg:grid-cols-12 gap-12 lg:gap-16 animate-in fade-in zoom-in-95 duration-500 text-left">
-        <div className="lg:col-span-7 space-y-6 lg:space-y-8">
+        <div className="lg:col-span-7 space-y-6 lg:space-y-8 min-w-0">
           <div className="bg-zinc-100 border border-zinc-200 p-5 rounded-2xl mb-4 shadow-sm">
             <p className="text-sm text-zinc-900 font-medium flex items-start gap-3">
               <PieChart className="w-5 h-5 text-zinc-800 shrink-0 mt-0.5" />
@@ -2720,7 +2720,7 @@ const EmiVsSipCalculatorWidget = () => {
             <input type="range" min="5" max="25" step="0.5" value={marketReturn} onChange={(e) => setMarketReturn(Number(e.target.value))} className="w-full h-2 bg-zinc-200 rounded-lg appearance-none cursor-pointer accent-emerald-600" />
           </FadeIn>
         </div>
-        <div className="lg:col-span-5 relative">
+        <div className="lg:col-span-5 relative min-w-0">
           <FadeIn delay={300} direction="zoom" className="bg-zinc-950 text-white p-8 lg:p-10 rounded-[2rem] h-full flex flex-col justify-between relative overflow-hidden shadow-2xl">
             <div className="space-y-6 relative z-10 mb-10">
               <div className="bg-white/5 p-4 rounded-2xl backdrop-blur-sm border border-white/10">
@@ -2827,7 +2827,7 @@ const ExtraEmiCalculatorWidget = () => {
   return (
     <>
       <div className="grid lg:grid-cols-12 gap-12 lg:gap-16 animate-in fade-in zoom-in-95 duration-500 text-left">
-        <div className="lg:col-span-7 space-y-6 lg:space-y-8">
+        <div className="lg:col-span-7 space-y-6 lg:space-y-8 min-w-0">
           <div className="bg-emerald-50 border border-emerald-200 p-5 rounded-2xl mb-4 shadow-sm">
             <p className="text-sm text-emerald-900 font-medium flex items-start gap-3">
                <ChevronsDown className="w-5 h-5 text-emerald-600 shrink-0 mt-0.5" />
@@ -2866,7 +2866,7 @@ const ExtraEmiCalculatorWidget = () => {
           </div>
         </div>
         
-        <div className="lg:col-span-5 relative">
+        <div className="lg:col-span-5 relative min-w-0">
           <FadeIn delay={400} direction="zoom" className="bg-emerald-950 text-white p-8 lg:p-10 rounded-[2rem] h-full flex flex-col justify-between relative overflow-hidden shadow-2xl">
             <div className="absolute top-0 right-0 w-[250px] h-[250px] bg-[radial-gradient(circle_at_top_right,_var(--tw-gradient-stops))] from-emerald-500/20 to-transparent rounded-full blur-[50px] pointer-events-none"></div>
             
@@ -2977,7 +2977,7 @@ const SmartEmiCalculatorWidget = () => {
   return (
     <>
       <div className="grid lg:grid-cols-12 gap-12 lg:gap-16 animate-in fade-in zoom-in-95 duration-500 text-left">
-        <div className="lg:col-span-7 space-y-6 lg:space-y-8">
+        <div className="lg:col-span-7 space-y-6 lg:space-y-8 min-w-0">
           <div className="bg-green-50 border border-green-200 p-5 rounded-2xl mb-4 shadow-sm">
             <p className="text-sm text-green-900 font-medium flex items-start gap-3">
                <Sparkles className="w-5 h-5 text-green-600 shrink-0 mt-0.5" />
@@ -3034,7 +3034,7 @@ const SmartEmiCalculatorWidget = () => {
             <input type="range" min="8" max="25" step="0.5" value={sipReturn} onChange={(e) => setSipReturn(Number(e.target.value))} className="w-full h-2 bg-zinc-200 rounded-lg appearance-none cursor-pointer accent-green-600" />
           </FadeIn>
         </div>
-        <div className="lg:col-span-5 relative">
+        <div className="lg:col-span-5 relative min-w-0">
           <FadeIn delay={300} direction="zoom" className="bg-zinc-950 text-white p-8 lg:p-10 rounded-[2rem] h-full flex flex-col justify-between relative overflow-hidden shadow-2xl">
             <div className="absolute top-0 right-0 w-[300px] h-[300px] bg-[radial-gradient(circle_at_top_right,_var(--tw-gradient-stops))] from-green-500/20 to-transparent rounded-full blur-[60px] pointer-events-none"></div>
             
@@ -3051,7 +3051,7 @@ const SmartEmiCalculatorWidget = () => {
 
             <div className="pt-8 relative z-10">
               <p className="text-[10px] sm:text-xs font-bold tracking-widest text-green-400 uppercase mb-4">Required Monthly SIP to recover {recoveryLabel}</p>
-              <p className="text-5xl sm:text-6xl md:text-7xl font-light text-white tracking-tight leading-none mb-8">{formatCurrency(requiredSip)}</p>
+              <p className="text-4xl sm:text-6xl lg:text-4xl xl:text-5xl 2xl:text-6xl font-light text-white tracking-tight leading-none [overflow-wrap:anywhere] mb-8">{formatCurrency(requiredSip)}</p>
               <div className="inline-flex items-center gap-3 bg-green-900/30 border border-green-500/20 text-green-300 text-sm font-medium px-5 py-3 rounded-xl shadow-inner mb-8 w-full">
                 <Sparkles className="w-5 h-5 text-green-400 animate-pulse shrink-0" /> That's just {sipPercentageOfEmi}% of your EMI amount!
               </div>
@@ -3126,7 +3126,7 @@ const EarlyClosureWidget = () => {
   return (
     <>
       <div className="grid lg:grid-cols-12 gap-12 lg:gap-16 animate-in fade-in zoom-in-95 duration-500 text-left">
-        <div className="lg:col-span-7 space-y-6 lg:space-y-8">
+        <div className="lg:col-span-7 space-y-6 lg:space-y-8 min-w-0">
           <div className="bg-emerald-50 border border-emerald-200 p-5 rounded-2xl mb-4 shadow-sm">
             <p className="text-sm text-emerald-900 font-medium flex items-start gap-3">
                <ShieldCheck className="w-5 h-5 text-emerald-600 shrink-0 mt-0.5" />
@@ -3190,7 +3190,7 @@ const EarlyClosureWidget = () => {
             <input type="range" min="8" max="25" step="0.5" value={sipReturn} onChange={(e) => setSipReturn(Number(e.target.value))} className="w-full h-2 bg-zinc-200 rounded-lg appearance-none cursor-pointer accent-emerald-600" />
           </FadeIn>
         </div>
-        <div className="lg:col-span-5 relative">
+        <div className="lg:col-span-5 relative min-w-0">
           <FadeIn delay={350} direction="zoom" className="bg-emerald-950 text-white p-8 lg:p-10 rounded-[2rem] h-full flex flex-col justify-between relative overflow-hidden shadow-2xl">
             <div className="absolute top-0 right-0 w-[300px] h-[300px] bg-[radial-gradient(circle_at_top_right,_var(--tw-gradient-stops))] from-emerald-500/30 to-transparent rounded-full blur-[60px] pointer-events-none"></div>
             
@@ -3210,7 +3210,7 @@ const EarlyClosureWidget = () => {
 
             <div className="pt-6 relative z-10">
               <p className="text-[10px] sm:text-xs font-bold tracking-widest text-emerald-400 uppercase mb-3">Required Monthly SIP to close early</p>
-              <p className="text-5xl sm:text-6xl md:text-7xl font-light text-white tracking-tight leading-none mb-8">{formatCurrency(requiredSip)}</p>
+              <p className="text-4xl sm:text-6xl lg:text-4xl xl:text-5xl 2xl:text-6xl font-light text-white tracking-tight leading-none [overflow-wrap:anywhere] mb-8">{formatCurrency(requiredSip)}</p>
               
               <div className="flex flex-col gap-3 mb-8">
                 <div className="inline-flex items-center gap-3 bg-emerald-900/50 border border-emerald-500/30 text-emerald-300 text-sm font-medium px-4 py-3 rounded-xl w-full">
@@ -3261,7 +3261,7 @@ const FireCalculatorWidget = () => {
   return (
     <>
       <div className="grid lg:grid-cols-12 gap-12 lg:gap-16 animate-in fade-in zoom-in-95 duration-500 text-left">
-        <div className="lg:col-span-7 space-y-6 lg:space-y-8">
+        <div className="lg:col-span-7 space-y-6 lg:space-y-8 min-w-0">
           <div className="bg-green-50 border border-green-200 p-5 rounded-2xl mb-4 shadow-sm">
             <p className="text-sm text-green-900 font-medium flex items-start gap-3">
                <Map className="w-5 h-5 text-green-600 shrink-0 mt-0.5" />
@@ -3290,7 +3290,7 @@ const FireCalculatorWidget = () => {
             <input type="range" min="3" max="12" step="0.5" value={inflation} onChange={(e) => setInflation(Number(e.target.value))} className="w-full h-2 bg-zinc-200 rounded-lg appearance-none cursor-pointer accent-green-600" />
           </FadeIn>
         </div>
-        <div className="lg:col-span-5 relative">
+        <div className="lg:col-span-5 relative min-w-0">
           <FadeIn delay={400} direction="zoom" className="bg-zinc-950 text-white p-8 lg:p-10 rounded-[2rem] h-full flex flex-col justify-between relative overflow-hidden shadow-2xl">
             <div className="absolute top-0 right-0 w-[300px] h-[300px] bg-[radial-gradient(circle_at_top_right,_var(--tw-gradient-stops))] from-green-500/20 to-transparent rounded-full blur-[60px] pointer-events-none"></div>
             <div className="space-y-6 relative z-10 mb-10">
@@ -3302,7 +3302,7 @@ const FireCalculatorWidget = () => {
             </div>
             <div className="pt-8 border-t border-zinc-800 relative z-10">
               <p className="text-[10px] sm:text-xs font-bold tracking-widest text-green-400 uppercase mb-3">Target F.I.R.E. Corpus</p>
-              <p className="text-4xl sm:text-5xl lg:text-6xl font-light text-white tracking-tight leading-none mb-4">{formatCurrency(requiredCorpus)}</p>
+              <p className="text-4xl sm:text-5xl lg:text-4xl xl:text-5xl 2xl:text-6xl font-light text-white tracking-tight leading-none [overflow-wrap:anywhere] mb-4">{formatCurrency(requiredCorpus)}</p>
               
               <GeoButton onClick={handleDownloadInitiate} className="mt-6 relative z-10" wFull icon={Download}>
                 Download Strategy Report
@@ -3343,7 +3343,7 @@ const LumpsumCalculatorWidget = () => {
   return (
     <>
       <div className="grid lg:grid-cols-12 gap-12 lg:gap-16 animate-in fade-in zoom-in-95 duration-500 text-left">
-        <div className="lg:col-span-7 space-y-6 lg:space-y-8">
+        <div className="lg:col-span-7 space-y-6 lg:space-y-8 min-w-0">
           <FadeIn delay={100} direction="left">
             <div className="flex flex-col sm:flex-row justify-between items-start sm:items-end gap-2 mb-3">
               <label className="text-xs font-medium tracking-widest text-zinc-500 uppercase">One-time Investment</label>
@@ -3366,7 +3366,7 @@ const LumpsumCalculatorWidget = () => {
             <input type="range" min="5" max="25" step="0.5" value={expectedReturn} onChange={(e) => setExpectedReturn(Number(e.target.value))} className="w-full h-2 bg-zinc-200 rounded-lg appearance-none cursor-pointer accent-emerald-600" />
           </FadeIn>
         </div>
-        <div className="lg:col-span-5 relative">
+        <div className="lg:col-span-5 relative min-w-0">
           <FadeIn delay={400} direction="zoom" className="bg-zinc-950 text-white p-8 lg:p-10 rounded-[2rem] h-full flex flex-col justify-between relative overflow-hidden shadow-2xl">
              <div className="space-y-6 relative z-10 mb-10">
               <div className="bg-white/5 p-4 rounded-2xl backdrop-blur-sm border border-white/10">
@@ -3380,7 +3380,7 @@ const LumpsumCalculatorWidget = () => {
             </div>
             <div className="pt-8 border-t border-zinc-800 relative z-10">
               <p className="text-[10px] sm:text-xs font-bold tracking-widest text-zinc-500 uppercase mb-3">Future Value</p>
-              <p className="text-5xl sm:text-6xl md:text-7xl font-light text-white tracking-tight leading-none mb-8">{formatCurrency(maturityValue)}</p>
+              <p className="text-4xl sm:text-6xl lg:text-4xl xl:text-5xl 2xl:text-6xl font-light text-white tracking-tight leading-none [overflow-wrap:anywhere] mb-8">{formatCurrency(maturityValue)}</p>
               
               <GeoButton onClick={handleDownloadInitiate} className="relative z-10" wFull icon={Download}>
                 Download Strategy Report
@@ -3421,7 +3421,7 @@ const GoalCalculatorWidget = () => {
   return (
     <>
       <div className="grid lg:grid-cols-12 gap-12 lg:gap-16 animate-in fade-in zoom-in-95 duration-500 text-left">
-        <div className="lg:col-span-7 space-y-6 lg:space-y-8">
+        <div className="lg:col-span-7 space-y-6 lg:space-y-8 min-w-0">
           <FadeIn delay={100} direction="left">
             <div className="flex flex-col sm:flex-row justify-between items-start sm:items-end gap-2 mb-3">
               <label className="text-xs font-medium tracking-widest text-zinc-500 uppercase">Target Goal Amount</label>
@@ -3444,7 +3444,7 @@ const GoalCalculatorWidget = () => {
             <input type="range" min="5" max="25" step="0.5" value={expectedReturn} onChange={(e) => setExpectedReturn(Number(e.target.value))} className="w-full h-2 bg-zinc-200 rounded-lg appearance-none cursor-pointer accent-emerald-600" />
           </FadeIn>
         </div>
-        <div className="lg:col-span-5 relative">
+        <div className="lg:col-span-5 relative min-w-0">
           <FadeIn delay={400} direction="zoom" className="bg-emerald-950 text-white p-8 lg:p-10 rounded-[2rem] h-full flex flex-col justify-between relative overflow-hidden shadow-2xl">
              <div className="absolute top-0 right-0 w-[300px] h-[300px] bg-[radial-gradient(circle_at_top_right,_var(--tw-gradient-stops))] from-emerald-500/30 to-transparent rounded-full blur-[60px] pointer-events-none"></div>
             <div className="space-y-6 relative z-10 mb-10">
@@ -3455,7 +3455,7 @@ const GoalCalculatorWidget = () => {
             </div>
             <div className="pt-8 border-t border-emerald-800/50 relative z-10">
               <p className="text-[10px] sm:text-xs font-bold tracking-widest text-emerald-400 uppercase mb-3">Required Monthly SIP</p>
-              <p className="text-5xl sm:text-6xl md:text-7xl font-light text-white tracking-tight leading-none mb-8">{formatCurrency(requiredSip)}</p>
+              <p className="text-4xl sm:text-6xl lg:text-4xl xl:text-5xl 2xl:text-6xl font-light text-white tracking-tight leading-none [overflow-wrap:anywhere] mb-8">{formatCurrency(requiredSip)}</p>
               
               <GeoButton onClick={handleDownloadInitiate} className="mt-8 relative z-10" wFull icon={Download}>
                 Download Strategy Report
@@ -3533,67 +3533,104 @@ const HomePage = ({ setCurrentPage, openContactModal }) => {
             </FadeIn>
           </div>
 
-          {/* Hero Abstract Graphic */}
-          <div className="lg:w-1/2 relative w-full h-[380px] sm:h-[460px] lg:h-[calc(100dvh-230px)] lg:min-h-[480px] lg:max-h-[620px] mt-6 lg:mt-0 perspective-1000">
-            <FadeIn delay={600} direction="zoom" className="w-full h-full relative flex items-center justify-center">
-              
-              <div className="w-[85%] max-w-[300px] sm:max-w-[340px] lg:max-w-[380px] relative z-10">
-                <div className="w-full bg-white/80 backdrop-blur-xl border border-white/50 rounded-[2.5rem] sm:rounded-[3rem] shadow-2xl shadow-emerald-900/10 p-8 sm:p-10 flex flex-col justify-between overflow-hidden group cursor-default">
-                  <div className="absolute -top-10 -right-10 opacity-5 transition-opacity duration-1000 group-hover:rotate-12">
-                     <TrendingUp className="w-48 h-48 sm:w-64 sm:h-64 text-zinc-900" strokeWidth={1} />
-                  </div>
-                  
-                  <div className="relative z-10">
-                    <div className="w-14 h-14 sm:w-16 sm:h-16 lg:w-20 lg:h-20 bg-gradient-to-br from-emerald-100 to-teal-50 text-emerald-600 rounded-2xl flex items-center justify-center mb-8 sm:mb-10 shadow-inner transition-transform duration-500 group-hover:scale-110">
-                      <PieChart className="w-8 h-8 sm:w-10 sm:h-10" strokeWidth={1.5} />
-                    </div>
-                    <h3 className="text-2xl sm:text-3xl lg:text-4xl font-medium tracking-tight mb-3 text-zinc-900">Portfolio Metrics</h3>
-                    <p className="text-zinc-500 text-sm sm:text-base font-light mb-10 lg:mb-12">Historical data & active management</p>
-                  </div>
+          {/* Hero Cards: 6-card bento grid. Everything sits in normal flow (no
+              negative offsets), so no card or number can be clipped at any width. */}
+          <div className="lg:w-1/2 w-full relative mt-4 lg:mt-0">
+            <FadeIn delay={600} direction="zoom" className="w-full">
+              <div className="grid grid-cols-2 gap-3 sm:gap-5 w-full max-w-[640px] mx-auto lg:mr-0 lg:ml-auto">
 
-                  <div className="grid grid-cols-2 gap-4 sm:gap-5 relative z-10">
-                    <div className="bg-zinc-50 p-5 sm:p-6 rounded-2xl border border-zinc-100 hover:bg-white hover:shadow-lg hover:shadow-zinc-200/50 transition-all duration-300">
-                      <p className="text-[10px] sm:text-xs font-bold text-zinc-400 tracking-widest uppercase mb-2">AUM</p>
-                      <p className="text-3xl sm:text-4xl lg:text-5xl font-light text-transparent bg-clip-text bg-gradient-to-br from-zinc-900 to-zinc-600">133K<span className="text-zinc-400 text-sm sm:text-base ml-1 font-medium">Cr</span></p>
+                {/* Column 1 */}
+                <div className="flex flex-col gap-3 sm:gap-5 min-w-0">
+                  {/* 1. Growth Engine */}
+                  <div className="animate-float-soft bg-zinc-900 border border-zinc-800 text-white p-4 sm:p-6 rounded-2xl sm:rounded-3xl shadow-2xl shadow-zinc-900/20 min-w-0">
+                    <div className="flex items-center justify-between gap-3 mb-4 sm:mb-6">
+                      <div className="w-10 h-10 sm:w-12 sm:h-12 rounded-xl bg-emerald-900/50 flex items-center justify-center shrink-0 border border-emerald-500/20">
+                        <TrendingUp className="w-5 h-5 sm:w-6 sm:h-6 text-emerald-400" strokeWidth={1.5} />
+                      </div>
+                      <div className="flex items-end gap-1 h-6" aria-hidden="true">
+                        <span className="w-1.5 rounded-full bg-emerald-500/40 h-2 animate-pulse"></span>
+                        <span className="w-1.5 rounded-full bg-emerald-500/60 h-4 animate-pulse [animation-delay:200ms]"></span>
+                        <span className="w-1.5 rounded-full bg-emerald-400 h-6 animate-pulse [animation-delay:400ms]"></span>
+                      </div>
                     </div>
-                    <div className="bg-emerald-50 p-5 sm:p-6 rounded-2xl border border-emerald-100/50 hover:bg-emerald-100 hover:shadow-lg hover:shadow-emerald-200/50 transition-all duration-300">
-                      <p className="text-[10px] sm:text-xs font-bold text-emerald-600/70 tracking-widest uppercase mb-2">XIRR</p>
-                      <p className="text-3xl sm:text-4xl lg:text-5xl font-light text-emerald-700">+12%</p>
-                    </div>
-                  </div>
-                </div>
-
-                {/* Floating Card 1 */}
-                <div className="absolute -left-12 sm:-left-28 lg:-left-40 top-0 sm:top-8 lg:top-12 bg-zinc-900 border border-zinc-800 text-white p-4 sm:p-5 rounded-2xl shadow-2xl shadow-zinc-900/20 animate-float z-20 flex items-center gap-4 cursor-default w-max">
-                  <div className="w-12 h-12 sm:w-14 sm:h-14 rounded-xl bg-emerald-900/50 flex items-center justify-center shrink-0 border border-emerald-500/20">
-                    <TrendingUp className="w-6 h-6 sm:w-7 sm:h-7 text-emerald-400" strokeWidth={1.5} />
-                  </div>
-                  <div className="pr-4 sm:pr-6">
                     <p className="text-[9px] sm:text-[10px] font-bold text-emerald-400 tracking-widest uppercase mb-1">Growth Engine</p>
-                    <p className="text-sm sm:text-base font-light text-white">Optimizing...</p>
+                    <p className="text-sm sm:text-lg font-light text-white">Optimizing…</p>
+                  </div>
+
+                  {/* 2. AUM */}
+                  <div className="bg-white/90 backdrop-blur-md border border-zinc-200/60 p-4 sm:p-6 rounded-2xl sm:rounded-3xl shadow-xl shadow-zinc-200/50 hover:shadow-2xl transition-shadow duration-300 min-w-0">
+                    <div className="flex items-center gap-2 mb-3 sm:mb-4">
+                      <PieChart className="w-4 h-4 text-zinc-400 shrink-0" strokeWidth={1.75} />
+                      <p className="text-[9px] sm:text-[10px] font-bold text-zinc-400 tracking-widest uppercase">AUM</p>
+                    </div>
+                    <p className="whitespace-nowrap text-2xl sm:text-4xl xl:text-5xl font-light tracking-tight text-zinc-900 leading-none">133K<span className="text-zinc-400 text-xs sm:text-base ml-1 font-medium">Cr</span></p>
+                    <p className="text-[11px] sm:text-xs text-zinc-500 font-light mt-2 sm:mt-3">Assets under management</p>
+                  </div>
+
+                  {/* 3. Live Sync */}
+                  <div className="animate-float-soft-slow bg-white/90 backdrop-blur-md border border-emerald-100 p-4 sm:p-6 rounded-2xl sm:rounded-3xl shadow-xl shadow-emerald-900/5 flex items-center gap-3 sm:gap-4 min-w-0">
+                    <div className="relative w-10 h-10 sm:w-12 sm:h-12 rounded-xl bg-emerald-50 border border-emerald-200/50 flex items-center justify-center shrink-0">
+                      <Activity className="w-5 h-5 sm:w-6 sm:h-6 text-emerald-600" strokeWidth={1.5} />
+                      <span className="absolute -top-1 -right-1 flex h-3 w-3" aria-hidden="true">
+                        <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-60"></span>
+                        <span className="relative inline-flex rounded-full h-3 w-3 bg-emerald-500 border-2 border-white"></span>
+                      </span>
+                    </div>
+                    <div className="min-w-0">
+                      <p className="text-[9px] sm:text-[10px] font-bold text-zinc-400 tracking-widest uppercase mb-1">Live Sync</p>
+                      <p className="text-sm sm:text-base font-medium text-zinc-900">Market Data</p>
+                    </div>
                   </div>
                 </div>
 
-                {/* Floating Card 2: Trust/Clients */}
-                <div className="absolute -right-12 sm:-right-28 lg:-right-40 top-[35%] lg:top-[40%] bg-white/90 backdrop-blur-md border border-zinc-200/50 p-4 sm:p-5 rounded-2xl shadow-xl animate-float-delayed z-20 flex items-center gap-4 cursor-default w-max">
-                  <div className="w-12 h-12 sm:w-14 sm:h-14 rounded-xl bg-zinc-50 border border-zinc-200 flex items-center justify-center shrink-0">
-                    <ShieldCheck className="w-6 h-6 sm:w-7 sm:h-7 text-zinc-600" strokeWidth={1.5} />
+                {/* Column 2 (offset for a staggered look) */}
+                <div className="flex flex-col gap-3 sm:gap-5 pt-8 sm:pt-12 min-w-0">
+                  {/* 4. XIRR */}
+                  <div className="animate-float-soft-delayed bg-emerald-50 border border-emerald-100 p-4 sm:p-6 rounded-2xl sm:rounded-3xl shadow-xl shadow-emerald-200/40 min-w-0">
+                    <p className="text-[9px] sm:text-[10px] font-bold text-emerald-700/70 tracking-widest uppercase mb-3 sm:mb-4">XIRR</p>
+                    <p className="whitespace-nowrap text-2xl sm:text-4xl xl:text-5xl font-light tracking-tight text-emerald-700 leading-none">+12%</p>
+                    <svg viewBox="0 0 120 32" className="w-full h-8 mt-3 sm:mt-4" preserveAspectRatio="none" aria-hidden="true">
+                      <defs>
+                        <linearGradient id="heroSpark" x1="0" x2="0" y1="0" y2="1">
+                          <stop offset="0%" stopColor="#10b981" stopOpacity="0.35" />
+                          <stop offset="100%" stopColor="#10b981" stopOpacity="0" />
+                        </linearGradient>
+                      </defs>
+                      <path d="M0 28 L15 24 L30 26 L45 18 L60 20 L75 12 L90 14 L105 6 L120 4 L120 32 L0 32 Z" fill="url(#heroSpark)" />
+                      <path d="M0 28 L15 24 L30 26 L45 18 L60 20 L75 12 L90 14 L105 6 L120 4" fill="none" stroke="#059669" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" vectorEffect="non-scaling-stroke" />
+                    </svg>
                   </div>
-                  <div className="pr-4 sm:pr-6">
-                    <p className="text-[9px] sm:text-[10px] font-bold text-zinc-400 tracking-widest uppercase mb-1">Trust</p>
-                    <p className="text-sm sm:text-base font-medium text-zinc-900">26L+ Clients</p>
-                  </div>
-                </div>
 
-                {/* Floating Card 3: Live Sync */}
-                <div className="absolute -left-4 sm:-left-20 lg:-left-28 -bottom-4 sm:bottom-4 lg:-bottom-8 bg-white/90 backdrop-blur-md border border-emerald-100 p-4 sm:p-5 rounded-2xl shadow-xl shadow-emerald-900/5 animate-float-slow z-30 flex items-center gap-4 cursor-default w-max">
-                   <div className="w-12 h-12 sm:w-14 sm:h-14 rounded-xl bg-emerald-50 border border-emerald-200/50 flex items-center justify-center shrink-0">
-                    <Activity className="w-6 h-6 sm:w-7 sm:h-7 text-emerald-600" strokeWidth={1.5} />
+                  {/* 5. Trust */}
+                  <div className="bg-white/90 backdrop-blur-md border border-zinc-200/60 p-4 sm:p-6 rounded-2xl sm:rounded-3xl shadow-xl shadow-zinc-200/50 min-w-0">
+                    <div className="flex items-center gap-3 sm:gap-4">
+                      <div className="w-10 h-10 sm:w-12 sm:h-12 rounded-xl bg-zinc-50 border border-zinc-200 flex items-center justify-center shrink-0">
+                        <ShieldCheck className="w-5 h-5 sm:w-6 sm:h-6 text-zinc-600" strokeWidth={1.5} />
+                      </div>
+                      <div className="min-w-0">
+                        <p className="text-[9px] sm:text-[10px] font-bold text-zinc-400 tracking-widest uppercase mb-1">Trust</p>
+                        <p className="text-sm sm:text-base font-medium text-zinc-900">26L+ Clients</p>
+                      </div>
+                    </div>
+                    <div className="flex items-center mt-3 sm:mt-4" aria-hidden="true">
+                      {['bg-emerald-500', 'bg-teal-500', 'bg-zinc-800', 'bg-emerald-300'].map((c, i) => (
+                        <span key={i} className={`w-6 h-6 sm:w-7 sm:h-7 rounded-full ${c} border-2 border-white ${i ? '-ml-2' : ''}`}></span>
+                      ))}
+                      <span className="ml-2 text-[10px] sm:text-xs text-zinc-500 font-medium">& growing</span>
+                    </div>
                   </div>
-                  <div className="pr-4 sm:pr-6">
-                    <p className="text-[9px] sm:text-[10px] font-bold text-zinc-400 tracking-widest uppercase mb-1">Live Sync</p>
-                    <p className="text-sm sm:text-base font-medium text-zinc-900">Market Data</p>
-                  </div>
+
+                  {/* 6. Calculators */}
+                  <Link to="/calculators" className="group bg-white/90 backdrop-blur-md border border-zinc-200/60 p-4 sm:p-6 rounded-2xl sm:rounded-3xl shadow-xl shadow-zinc-200/50 hover:border-emerald-300 transition-colors duration-300 min-w-0">
+                    <div className="flex items-center justify-between gap-2 mb-3 sm:mb-4">
+                      <div className="w-10 h-10 sm:w-12 sm:h-12 rounded-xl bg-emerald-600 flex items-center justify-center shrink-0 shadow-lg shadow-emerald-600/20">
+                        <Calculator className="w-5 h-5 sm:w-6 sm:h-6 text-white" strokeWidth={1.5} />
+                      </div>
+                      <ArrowUpRight className="w-4 h-4 sm:w-5 sm:h-5 text-zinc-400 group-hover:text-emerald-600 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-all shrink-0" />
+                    </div>
+                    <p className="text-[9px] sm:text-[10px] font-bold text-zinc-400 tracking-widest uppercase mb-1">Free Tools</p>
+                    <p className="text-sm sm:text-base font-medium text-zinc-900">{CALCULATORS.filter((c) => c.slug).length} Calculators</p>
+                  </Link>
                 </div>
               </div>
             </FadeIn>
@@ -3954,7 +3991,7 @@ const AboutPage = ({ setCurrentPage, openContactModal }) => {
                 <div className="w-12 h-12 bg-zinc-100 text-emerald-600 rounded-xl flex items-center justify-center font-mono text-lg font-medium mb-6 group-hover:bg-emerald-100 transition-colors duration-500">
                   0{idx + 1}
                 </div>
-                <h4 className="text-xl sm:text-2xl font-medium mb-3 text-zinc-900">{item.title}</h4>
+                <h4 className="text-xl sm:text-2xl lg:text-xl xl:text-2xl font-medium mb-3 text-zinc-900">{item.title}</h4>
                 <p className="text-zinc-500 font-light text-sm sm:text-base leading-relaxed">{item.desc}</p>
               </FadeIn>
             ))}
@@ -3968,7 +4005,7 @@ const AboutPage = ({ setCurrentPage, openContactModal }) => {
               <h2 className="text-3xl sm:text-4xl lg:text-5xl font-light tracking-tighter mb-8 text-zinc-900">Leadership</h2>
               <div className="aspect-[3/4] sm:aspect-[4/5] lg:aspect-[3/4] bg-white rounded-[2rem] p-2 relative overflow-hidden group shadow-2xl shadow-green-100 border border-green-100">
                  <div className="w-full h-full rounded-[1.5rem] overflow-hidden relative">
-                   <img src="https://static.wixstatic.com/media/548938_b7923b7ddd8e422fb65978d9d97184a2~mv2.jpg" alt="Geo Thomas" className="absolute inset-0 w-full h-full object-cover object-top group-hover:scale-105 transition-transform duration-1000" />
+                   <img src="/images/geo-thomas-700.webp" srcSet="/images/geo-thomas-700.webp 700w, /images/geo-thomas-1200.webp 1200w" sizes="(min-width: 1024px) 40vw, 90vw" width="700" height="933" loading="lazy" decoding="async" alt="Geo Thomas, founder of Ask Geo" className="absolute inset-0 w-full h-full object-cover object-top group-hover:scale-105 transition-transform duration-1000" />
                    <div className="absolute inset-0 bg-gradient-to-t from-zinc-950/90 via-zinc-900/10 to-transparent"></div>
                    <div className="absolute bottom-8 left-8 right-8 z-10">
                       <h3 className="text-2xl sm:text-3xl font-medium text-white mb-1">Geo Thomas</h3>
@@ -4862,6 +4899,10 @@ const AskGeoApp = () => {
         .animate-float { animation: float 6s ease-in-out infinite; }
         .animate-float-delayed { animation: float 7s ease-in-out infinite 2s; }
         .animate-float-slow { animation: float 9s ease-in-out infinite 1s; }
+        @keyframes floatSoft { 0%, 100% { transform: translateY(0px); } 50% { transform: translateY(-6px); } }
+        .animate-float-soft { animation: floatSoft 6s ease-in-out infinite; }
+        .animate-float-soft-delayed { animation: floatSoft 7s ease-in-out infinite 1.5s; }
+        .animate-float-soft-slow { animation: floatSoft 8s ease-in-out infinite 0.8s; }
         @keyframes blob { 0% { transform: translate(0px, 0px) scale(1); } 33% { transform: translate(40px, -60px) scale(1.1); } 66% { transform: translate(-30px, 30px) scale(0.9); } 100% { transform: translate(0px, 0px) scale(1); } }
         .animate-blob { animation: blob 12s infinite alternate ease-in-out; }
         .animation-delay-2000 { animation-delay: 2s; }
@@ -4876,7 +4917,7 @@ const AskGeoApp = () => {
       }`}>
         <div className="w-full px-shell flex justify-between items-center">
           <Link to="/" aria-label="Ask Geo home" className="flex items-center gap-3 group cursor-pointer">
-            <img src="https://static.wixstatic.com/media/548938_d02490efa777416caf274ba6f2482d6e~mv2.png" alt="Ask Geo" width="160" height="48" fetchpriority="high" decoding="async" className="h-10 sm:h-12 w-auto object-contain transition-transform duration-500 group-hover:scale-105" />
+            <img src="/images/askgeo-logo.webp" alt="Ask Geo" width="360" height="158" fetchpriority="high" decoding="async" className="h-10 sm:h-12 w-auto object-contain transition-transform duration-500 group-hover:scale-105" />
           </Link>
 
           <nav aria-label="Main" className="hidden lg:flex items-center gap-8 xl:gap-12">
@@ -4964,7 +5005,7 @@ const AskGeoApp = () => {
             {/* Brand Column */}
             <div className="lg:col-span-5 xl:col-span-6">
               <Link to="/" aria-label="Ask Geo home" className="flex items-center gap-3 group cursor-pointer mb-8 w-fit">
-                <img src="https://static.wixstatic.com/media/548938_8a6929f000414ad19da4274d179ec4d1~mv2.png" alt="Ask Geo" width="160" height="48" loading="lazy" decoding="async" className="h-10 sm:h-12 w-auto object-contain transition-transform duration-500 group-hover:scale-105" />
+                <img src="/images/askgeo-logo-light.webp" alt="Ask Geo" width="360" height="158" loading="lazy" decoding="async" className="h-10 sm:h-12 w-auto object-contain transition-transform duration-500 group-hover:scale-105" />
               </Link>
               <p className="text-sm sm:text-base font-light leading-relaxed max-w-sm text-zinc-400">
                 A premier financial advisory firm dedicated to building, managing, and preserving wealth through highly customized, data-driven strategies and optimized planning.

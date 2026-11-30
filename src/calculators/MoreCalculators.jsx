@@ -50,20 +50,20 @@ const Toggle = ({ options, value, onChange }) => (
 );
 
 const ResultPanel = ({ stats, primaryLabel, primaryValue, onDownload, note }) => (
-  <div className="lg:col-span-5 relative">
+  <div className="lg:col-span-5 relative min-w-0">
     <FadeIn delay={400} direction="zoom" className="bg-zinc-950 text-white p-8 lg:p-10 rounded-[2rem] h-full flex flex-col justify-between relative overflow-hidden shadow-2xl">
       <div className="absolute top-0 right-0 w-[250px] h-[250px] bg-[radial-gradient(circle_at_top_right,_var(--tw-gradient-stops))] from-emerald-500/30 to-transparent rounded-full blur-[50px] pointer-events-none"></div>
       <div className="space-y-6 relative z-10 mb-10">
         {stats.map((s) => (
           <div key={s.label} className="bg-white/5 p-4 rounded-2xl backdrop-blur-sm border border-white/10">
             <p className="text-[10px] sm:text-xs font-medium tracking-widest text-zinc-400 uppercase mb-1">{s.label}</p>
-            <p className={`text-xl sm:text-2xl font-light ${s.success ? 'text-emerald-400' : ''}`}>{s.value}</p>
+            <p className={`text-xl sm:text-2xl font-light [overflow-wrap:anywhere] ${s.success ? 'text-emerald-400' : ''}`}>{s.value}</p>
           </div>
         ))}
       </div>
       <div className="pt-8 border-t border-zinc-800 relative z-10">
         <p className="text-[10px] sm:text-xs font-bold tracking-widest text-zinc-500 uppercase mb-3">{primaryLabel}</p>
-        <p className="text-4xl sm:text-5xl lg:text-6xl font-light text-white tracking-tight leading-none mb-4 break-words">{primaryValue}</p>
+        <p className="text-4xl sm:text-5xl lg:text-4xl xl:text-5xl 2xl:text-6xl font-light text-white tracking-tight leading-none mb-4 [overflow-wrap:anywhere]">{primaryValue}</p>
         {note && <p className="text-xs text-zinc-400 font-light mb-6 leading-relaxed">{note}</p>}
         <GeoButton onClick={onDownload} className="relative z-10 mt-4" wFull icon={Download}>
           Download Strategy Report
@@ -85,7 +85,7 @@ const CalcShell = ({ children, panel, report }) => {
   return (
     <>
       <div className="grid lg:grid-cols-12 gap-12 lg:gap-16 animate-in fade-in zoom-in-95 duration-500 text-left">
-        <div className="lg:col-span-7 space-y-6 lg:space-y-8">{children}</div>
+        <div className="lg:col-span-7 space-y-6 lg:space-y-8 min-w-0">{children}</div>
         {panel(() => setOpen(true))}
       </div>
       <LeadCaptureModal isOpen={open} onClose={() => setOpen(false)} onDownloadComplete={onComplete} />
@@ -147,8 +147,8 @@ export const EmiCalculatorWidget = () => {
       <Slider label="Interest Rate (p.a)" display={`${rate}%`} min={5} max={20} step={0.05} value={rate} onChange={setRate} accent delay={200} />
       <Slider label="Loan Tenure" display={yrs(years)} min={1} max={30} step={1} value={years} onChange={setYears} delay={300} />
       <InfoCard title="Year-by-Year Amortisation">
-        <div className="max-h-72 overflow-y-auto -mx-2">
-          <table className="w-full text-sm">
+        <div className="max-h-72 overflow-auto -mx-2">
+          <table className="w-full text-xs sm:text-sm">
             <thead className="sticky top-0 bg-white">
               <tr className="text-[10px] uppercase tracking-widest text-zinc-500">
                 <th className="text-left font-medium p-2">Year</th>

@@ -78,9 +78,20 @@ const lastmod = (r) => {
   const a = ARTICLES.find((x) => `/insights/${x.slug}` === r);
   return a ? a.isoDate : today;
 };
+const changefreq = (r) => (r === '/' || r === '/insights' ? 'weekly' : r.startsWith('/insights/') ? 'yearly' : ['/privacy-policy', '/terms-of-service', '/disclosure', '/regulatory-information'].includes(r) ? 'yearly' : 'monthly');
+const images = {
+  '/': [{ loc: `${SITE.url}/images/askgeo-logo.webp`, title: 'Ask Geo logo' }],
+  '/about': [{ loc: `${SITE.url}/images/geo-thomas-1200.webp`, title: `${SITE.founder}, founder of Ask Geo` }],
+};
+const xmlEsc = (v) => String(v).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+// Regenerated on every deploy from the same route list the site is built from,
+// so new pages / calculators / articles appear automatically.
 const sitemap = `<?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-${routes.map((r) => `  <url><loc>${SITE.url}${r === '/' ? '/' : r}</loc><lastmod>${lastmod(r)}</lastmod><priority>${priority(r)}</priority></url>`).join('\n')}
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
+${routes.map((r) => {
+  const imgs = (images[r] || []).map((i) => `\n    <image:image><image:loc>${xmlEsc(i.loc)}</image:loc><image:title>${xmlEsc(i.title)}</image:title></image:image>`).join('');
+  return `  <url>\n    <loc>${xmlEsc(SITE.url + (r === '/' ? '/' : r))}</loc>\n    <lastmod>${lastmod(r)}</lastmod>\n    <changefreq>${changefreq(r)}</changefreq>\n    <priority>${priority(r)}</priority>${imgs}\n  </url>`;
+}).join('\n')}
 </urlset>
 `;
 fs.writeFileSync(path.join(dist, 'sitemap.xml'), sitemap);
